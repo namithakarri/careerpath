@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Tracker – CareerPath</title>
+  <meta name="description" content="Kanban-style job application tracker across Saved, Applied, Assessment, Technical Interview, HR Interview, and Offers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <span>Career<span style="color:var(--primary);">Path</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/pages/qualifications.html" class="nav-link">Qualifications</a></li>
+        <li><a href="/pages/careers.html" class="nav-link">Careers</a></li>
+        <li><a href="/pages/companies.html" class="nav-link">Companies</a></li>
+        <li><a href="/pages/jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="/pages/skill-gap.html" class="nav-link">Skill Gap</a></li>
+        <li><a href="/pages/roadmap.html" class="nav-link">Roadmap</a></li>
+        <li><a href="/pages/resume.html" class="nav-link">Resume Studio</a></li>
+        <li><a href="/pages/applications.html" class="nav-link active">Applications</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <div id="nav-auth-container"></div>
+        <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container" style="max-width:1400px;">
+      <div class="flex items-center justify-between flex-wrap gap-4" style="margin-bottom:24px;">
+        <div>
+          <span class="section-tag">Section 28 • Pipeline Tracker</span>
+          <h1 class="section-title" style="margin-bottom:4px;">Application Tracker Dashboard</h1>
+          <p class="section-subtitle" style="margin:0;">
+            Manage every job application through all 7 stages from initial bookmarking to technical rounds and offers.
+          </p>
+        </div>
+        <div>
+          <button id="open-add-app-modal" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Track New Application
+          </button>
+        </div>
+      </div>
+
+      <!-- Kanban Board Container -->
+      <div id="kanban-board-container" class="kanban-board">
+        <!-- Rendered by js/applications.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Application Modal -->
+  <div id="add-app-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width:540px;">
+      <button id="close-add-app-modal" class="modal-close">&times;</button>
+      <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:14px;">Track a New Job Application</h3>
+
+      <form id="add-app-form">
+        <div class="form-group">
+          <label class="form-label">Job ID (from Live Jobs portal)</label>
+          <input type="number" id="new-app-job-id" class="form-input" value="1" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Current Pipeline Status</label>
+          <select id="new-app-status" class="form-select">
+            <option value="Saved">Saved</option>
+            <option value="Applied" selected>Applied</option>
+            <option value="Assessment">Assessment</option>
+            <option value="Technical Interview">Technical Interview</option>
+            <option value="HR Interview">HR Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Scheduled Interview Date (Optional)</label>
+          <input type="datetime-local" id="new-app-interview-date" class="form-input">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Personal Notes & Preparation Tasks</label>
+          <textarea id="new-app-notes" class="form-textarea" rows="3" placeholder="e.g. Practicing SQL window functions before Round 2..."></textarea>
+        </div>
+
+        <div class="flex justify-between" style="margin-top:20px;">
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('add-app-modal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save to Pipeline</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container" style="text-align:center;">
+      <p style="color:var(--text-muted); font-size:0.85rem;">&copy; 2026 CareerPath. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/applications.js"></script>
+</body>
+</html>

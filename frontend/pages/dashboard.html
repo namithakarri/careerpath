@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard – CareerPath</title>
+  <meta name="description" content="Personalized student career command center with career matches, skill milestones, saved jobs, upcoming interviews and roadmap progress.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <span>Career<span style="color:var(--primary);">Path</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/pages/qualifications.html" class="nav-link">Qualifications</a></li>
+        <li><a href="/pages/careers.html" class="nav-link">Careers</a></li>
+        <li><a href="/pages/companies.html" class="nav-link">Companies</a></li>
+        <li><a href="/pages/jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="/pages/skill-gap.html" class="nav-link">Skill Gap</a></li>
+        <li><a href="/pages/roadmap.html" class="nav-link">Roadmap</a></li>
+        <li><a href="/pages/resume.html" class="nav-link">Resume Studio</a></li>
+        <li><a href="/pages/applications.html" class="nav-link">Applications</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <div id="nav-auth-container"></div>
+        <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="dashboard-root" class="dashboard-grid">
+        <!-- Left Sidebar: Profile & Navigation -->
+        <aside class="dashboard-sidebar">
+          <div class="user-profile-widget">
+            <div id="user-avatar-badge" class="user-avatar-large">RS</div>
+            <h3 id="user-full-name" style="font-size:1.15rem; font-weight:800; margin-bottom:2px;">Rahul Sharma</h3>
+            <p id="user-degree-badge" style="font-size:0.82rem; color:var(--text-muted);">B.Tech CSE • Fresher</p>
+            <span class="badge badge-primary" style="margin-top:6px;">Target: Software Developer</span>
+          </div>
+
+          <ul class="sidebar-nav">
+            <li><a href="/pages/dashboard.html" class="sidebar-nav-link active"><i class="fa-solid fa-gauge-high"></i> Overview</a></li>
+            <li><a href="/pages/applications.html" class="sidebar-nav-link"><i class="fa-solid fa-table-columns"></i> Application Tracker</a></li>
+            <li><a href="/pages/roadmap.html" class="sidebar-nav-link"><i class="fa-solid fa-route"></i> 30/60/90 Day Plan</a></li>
+            <li><a href="/pages/skill-gap.html" class="sidebar-nav-link"><i class="fa-solid fa-chart-pie"></i> Skill Gap Analysis</a></li>
+            <li><a href="/pages/resume.html" class="sidebar-nav-link"><i class="fa-solid fa-file-lines"></i> ATS Resume Studio</a></li>
+            <li><a href="/pages/jobs.html" class="sidebar-nav-link"><i class="fa-solid fa-briefcase"></i> Matching Jobs</a></li>
+          </ul>
+        </aside>
+
+        <!-- Right Main Panel: Overview Stats, Interviews, Matches -->
+        <div class="dashboard-main">
+          <!-- Welcome Banner -->
+          <div class="welcome-banner">
+            <div>
+              <h2 style="font-size:1.7rem; font-weight:900; margin-bottom:6px;">Welcome back, Rahul!</h2>
+              <p style="opacity:0.9; font-size:0.92rem;">
+                Your qualification is not your limitation. You have <strong>3 job applications</strong> in progress and <strong>2 upcoming assessments</strong>.
+              </p>
+            </div>
+            <a href="/pages/roadmap.html" class="btn btn-primary" style="background:#fff; color:#1e3a8a;">
+              Continue 90-Day Plan <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- KPI Stats Grid (Section 32) -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon primary"><i class="fa-solid fa-bullseye"></i></div>
+              <div>
+                <div class="stat-value">87%</div>
+                <div class="stat-label">Role Compatibility</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon success"><i class="fa-solid fa-route"></i></div>
+              <div>
+                <div class="stat-value">40%</div>
+                <div class="stat-label">Roadmap Complete</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon warning"><i class="fa-solid fa-briefcase"></i></div>
+              <div>
+                <div class="stat-value">4</div>
+                <div class="stat-label">Active Applications</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon info"><i class="fa-solid fa-calendar-check"></i></div>
+              <div>
+                <div class="stat-value">1</div>
+                <div class="stat-label">Interview Scheduled</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming Assessment / Interview Alert (Section 28 & 32) -->
+          <div class="card" style="border-left:4px solid var(--accent);">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <span class="badge badge-warning" style="margin-bottom:6px;">Upcoming Interview Round</span>
+                <h4 style="font-size:1.1rem; font-weight:700;">Round 2 Technical Interview – Junior Data Analyst</h4>
+                <p style="font-size:0.85rem; color:var(--text-muted);">Company: Zoho Corporation • Scheduled: Tomorrow at 10:00 AM IST</p>
+              </div>
+              <a href="/pages/preparation.html?role_id=2" class="btn btn-outline btn-sm">
+                Open Interview Practice Question Bank <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Recommended Next Steps & Roadmap Quick Check -->
+          <div class="grid grid-cols-2 gap-6">
+            <div class="card">
+              <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:12px;">30/60/90 Day Plan: Next Up</h3>
+              <div class="flex flex-col gap-3">
+                <div style="background:var(--bg-alt); padding:12px; border-radius:var(--radius-sm); display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <strong style="font-size:0.88rem; display:block;">Relational Databases & SQL Queries</strong>
+                    <small style="color:var(--text-muted);">Phase: 60-Day Skill Building</small>
+                  </div>
+                  <span class="badge badge-warning">In Progress</span>
+                </div>
+
+                <div style="background:var(--bg-alt); padding:12px; border-radius:var(--radius-sm); display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <strong style="font-size:0.88rem; display:block;">Timed Quantitative Aptitude Speed Test</strong>
+                    <small style="color:var(--text-muted);">Phase: 90-Day Placement Ready</small>
+                  </div>
+                  <span class="badge badge-neutral">Pending</span>
+                </div>
+              </div>
+              <div style="margin-top:14px; text-align:right;">
+                <a href="/pages/roadmap.html" class="btn btn-outline-primary btn-sm">View Full Plan</a>
+              </div>
+            </div>
+
+            <!-- Top Recommended Openings -->
+            <div class="card">
+              <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:12px;">Top Jobs Matching Your Profile</h3>
+              <div class="flex flex-col gap-3">
+                <div style="background:var(--bg-alt); padding:12px; border-radius:var(--radius-sm); display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <strong style="font-size:0.88rem; display:block;">Graduate Software Engineer</strong>
+                    <small style="color:var(--text-muted);">TCS • Bengaluru (₹4.5 - ₹7 LPA)</small>
+                  </div>
+                  <span class="match-pill">87% Match</span>
+                </div>
+
+                <div style="background:var(--bg-alt); padding:12px; border-radius:var(--radius-sm); display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <strong style="font-size:0.88rem; display:block;">Junior Data Analyst</strong>
+                    <small style="color:var(--text-muted);">Zoho • Chennai (₹5 - ₹8 LPA)</small>
+                  </div>
+                  <span class="match-pill">74% Match</span>
+                </div>
+              </div>
+              <div style="margin-top:14px; text-align:right;">
+                <a href="/pages/jobs.html" class="btn btn-outline-primary btn-sm">Explore All Matching Jobs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="text-align:center;">
+      <p style="color:var(--text-muted); font-size:0.85rem;">&copy; 2026 CareerPath. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    // Personalize dashboard with logged in user profile if present
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = window.api.getUser();
+      if (user) {
+        document.getElementById('user-full-name').textContent = user.full_name;
+        document.getElementById('user-avatar-badge').textContent = user.full_name.split(' ').map(n=>n[0]).join('').substring(0,2);
+        document.getElementById('user-degree-badge').textContent = `${user.experience_level || 'Fresher'} • ${user.location || 'India'}`;
+      }
+    });
+  </script>
+</body>
+</html>

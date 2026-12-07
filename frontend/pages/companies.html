@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Directory – CareerPath</title>
+  <meta name="description" content="Explore 30+ companies hiring from your qualification. View hiring stages, career pages, and open positions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo"><div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div><span>Career<span style="color:var(--primary);">Path</span></span></a>
+      <ul class="nav-menu">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/pages/careers.html" class="nav-link">Careers</a></li>
+        <li><a href="/pages/companies.html" class="nav-link active">Companies</a></li>
+        <li><a href="/pages/jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="/pages/skill-gap.html" class="nav-link">Skill Gap</a></li>
+        <li><a href="/pages/resume.html" class="nav-link">Resume</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <div id="nav-auth-container"><a href="/pages/login.html" class="btn btn-outline btn-sm">Sign In</a></div>
+        <button class="mobile-toggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="section-header" style="margin-top:20px;">
+        <span class="section-tag">Company Directory</span>
+        <h1 class="section-title">Top Organizations Hiring From Your Background</h1>
+        <p class="section-subtitle">Explore 30+ leading companies with transparent hiring stages and career page links.</p>
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:32px; justify-content:center;">
+        <input type="text" id="company-search" class="form-input" placeholder="Search companies..." style="max-width:400px; border-radius:var(--radius-full); padding-left:20px;">
+        <select id="company-type-filter" class="form-select" style="max-width:200px; border-radius:var(--radius-full);">
+          <option value="">All Types</option>
+          <option value="MNC">MNC</option>
+          <option value="Startup">Startup</option>
+          <option value="PSU">PSU</option>
+          <option value="Government">Government</option>
+        </select>
+        <select id="company-industry-filter" class="form-select" style="max-width:200px; border-radius:var(--radius-full);">
+          <option value="">All Industries</option>
+          <option value="IT">IT & Software</option>
+          <option value="Engineering">Core Engineering</option>
+          <option value="Pharma">Pharma & Healthcare</option>
+          <option value="Agriculture">Agriculture</option>
+          <option value="Finance">Finance & Banking</option>
+          <option value="Consulting">Consulting</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-3 gap-6" id="companies-grid">
+        <div style="grid-column:1/-1; text-align:center; padding:60px;">
+          <i class="fa-solid fa-spinner fa-spin fa-2x" style="color:var(--primary);"></i>
+          <p style="color:var(--text-muted); margin-top:12px;">Loading companies...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-bottom"><div>© 2026 CareerPath Platform.</div></div></div></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/companies.js"></script>
+</body>
+</html>

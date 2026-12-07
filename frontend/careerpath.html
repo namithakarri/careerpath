@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerPath – Your Qualification Is Not Your Limitation</title>
+  <meta name="description" content="Qualification-based career discovery, job search, skill-gap analysis, 90-day roadmap, ATS resume builder and application tracker platform.">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <span>Career<span style="color:var(--primary);">Path</span></span>
+      </a>
+
+      <!-- Desktop & Mobile Navigation Links -->
+      <ul class="nav-menu">
+        <li><a href="/index.html" class="nav-link active">Home</a></li>
+        <li><a href="/pages/qualifications.html" class="nav-link" data-i18n="by_qualification">Qualifications</a></li>
+        <li><a href="/pages/careers.html" class="nav-link" data-i18n="popular_careers">Careers</a></li>
+        <li><a href="/pages/companies.html" class="nav-link">Companies</a></li>
+        <li><a href="/pages/jobs.html" class="nav-link" data-i18n="find_jobs">Jobs</a></li>
+        <li><a href="/pages/skill-gap.html" class="nav-link" data-i18n="skill_gap_analyzer">Skill Gap</a></li>
+        <li><a href="/pages/roadmap.html" class="nav-link" data-i18n="career_roadmaps">Roadmap</a></li>
+        <li><a href="/pages/resume.html" class="nav-link" data-i18n="resume_builder">Resume Studio</a></li>
+        <li><a href="/pages/applications.html" class="nav-link" data-i18n="application_tracker">Applications</a></li>
+      </ul>
+
+      <!-- Action Items: Language, Theme & Auth -->
+      <div class="nav-actions">
+        <!-- Multi-Language Selector (Section 31) -->
+        <select id="language-select" class="form-select" style="padding:4px 8px; font-size:0.82rem; width:auto; border-radius:var(--radius-sm);" title="Change Language">
+          <option value="en">English</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+        </select>
+
+        <!-- Dark/Light Mode Switcher -->
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Auth state (Login / User Profile) -->
+        <div id="nav-auth-container">
+          <a href="/pages/login.html" class="btn btn-outline btn-sm">Sign In</a>
+          <a href="/pages/register.html" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+
+        <!-- Mobile Drawer Toggle -->
+        <button class="mobile-toggle" aria-label="Open Navigation Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container with all 23 Specified Sections -->
+  <main class="main-content">
+
+    <!-- Section 1: Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <i class="fa-solid fa-compass"></i> Career Discovery & Job Preparation Platform
+        </div>
+        <h1 class="hero-title">
+          Your Qualification Is<br><span>Not Your Limitation.</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="subheading">
+          Discover careers, companies, skills, internships and preparation paths designed around your qualification. Not getting selected in campus placements does not mean your career is over.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="/pages/careers.html" class="btn btn-primary btn-lg" data-i18n="explore_careers">
+            <i class="fa-solid fa-compass"></i> Explore Careers
+          </a>
+          <a href="/pages/jobs.html" class="btn btn-secondary btn-lg" data-i18n="find_jobs">
+            <i class="fa-solid fa-briefcase"></i> Find Jobs
+          </a>
+          <a href="/pages/roadmap.html" class="btn btn-outline btn-lg" data-i18n="build_path">
+            <i class="fa-solid fa-route"></i> Build My Career Path
+          </a>
+          <a href="/pages/quiz.html" class="btn btn-outline-primary btn-lg" data-i18n="take_quiz">
+            <i class="fa-solid fa-brain"></i> Take Career Quiz
+          </a>
+        </div>
+
+        <!-- Section 2: Universal Search Bar (Section 7) -->
+        <div class="search-bar-wrapper">
+          <div class="universal-search-bar">
+            <i class="fa-solid fa-magnifying-glass" style="color:var(--primary); font-size:1.1rem; margin-right:8px;"></i>
+            <input type="text" class="search-input universal-search-input" 
+                   placeholder="Search jobs, companies, skills, qualifications, or roles (e.g. 'Mechanical freshers', 'Jobs after B.Sc Agriculture')..." 
+                   data-i18n="search_placeholder" aria-label="Universal Search Bar">
+            <button class="btn btn-primary btn-sm" style="border-radius:var(--radius-full); padding:8px 20px;">
+              Search
+            </button>
+          </div>
+          <div class="search-dropdown-menu"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Explore by Qualification (Section 8) -->
+    <section style="padding: 60px 0; background-color: var(--bg-surface); border-top:1px solid var(--border-color); border-bottom:1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Qualification Explorer</span>
+          <h2 class="section-title">Discover Opportunities Tailored to Your Degree</h2>
+          <p class="section-subtitle">Select your academic background to unlock multiple corporate, startup, government, and specialized pathways.</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4">
+          <a href="/pages/qualifications.html?id=1" class="card" style="text-align:center; padding:24px 16px; text-decoration:none;">
+            <div style="width:50px; height:50px; border-radius:50%; background:var(--primary-light); color:var(--primary); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:1.3rem;">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <h3 style="font-size:1.1rem; font-weight:700; color:var(--text-main);">B.Tech / B.E.</h3>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">CSE, ECE, Mech, Civil, EEE, Biotech</p>
+          </a>
+
+          <a href="/pages/qualifications.html?id=3" class="card" style="text-align:center; padding:24px 16px; text-decoration:none;">
+            <div style="width:50px; height:50px; border-radius:50%; background:var(--success-light); color:var(--success); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:1.3rem;">
+              <i class="fa-solid fa-wheat-awn"></i>
+            </div>
+            <h3 style="font-size:1.1rem; font-weight:700; color:var(--text-main);">B.Sc Agriculture</h3>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Agronomy, Seed Tech, AFO Banking</p>
+          </a>
+
+          <a href="/pages/qualifications.html?id=4" class="card" style="text-align:center; padding:24px 16px; text-decoration:none;">
+            <div style="width:50px; height:50px; border-radius:50%; background:#fce7f3; color:#db2777; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:1.3rem;">
+              <i class="fa-solid fa-pills"></i>
+            </div>
+            <h3 style="font-size:1.1rem; font-weight:700; color:var(--text-main);">B.Pharm / M.Pharm</h3>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Pharmacovigilance, Clinical CROs</p>
+          </a>
+
+          <a href="/pages/qualifications.html?id=5" class="card" style="text-align:center; padding:24px 16px; text-decoration:none;">
+            <div style="width:50px; height:50px; border-radius:50%; background:var(--accent-light); color:var(--warning); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:1.3rem;">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h3 style="font-size:1.1rem; font-weight:700; color:var(--text-main);">B.Com & Finance</h3>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Taxation, Auditing, Corporate Valuation</p>
+          </a>
+        </div>
+
+        <div style="text-align:center; margin-top:32px;">
+          <a href="/pages/qualifications.html" class="btn btn-outline-primary">
+            View All 12 Qualifications & Streams <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Explore by Industry -->
+    <section style="padding: 60px 0;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Industry Sectors</span>
+          <h2 class="section-title">Explore 20+ High-Growth Hiring Industries</h2>
+          <p class="section-subtitle">Discover the diverse industries actively recruiting talent across multidisciplinary backgrounds.</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4">
+          <div class="card" style="padding:20px;">
+            <i class="fa-solid fa-laptop-code fa-2x" style="color:var(--primary); margin-bottom:12px;"></i>
+            <h4 style="font-size:1.05rem; font-weight:700;">Information Technology</h4>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin:4px 0 8px;">Software development, Cloud, SaaS & QA.</p>
+            <span class="badge badge-success">+18% YoY Growth</span>
+          </div>
+
+          <div class="card" style="padding:20px;">
+            <i class="fa-solid fa-car-battery fa-2x" style="color:var(--secondary); margin-bottom:12px;"></i>
+            <h4 style="font-size:1.05rem; font-weight:700;">Automotive & EV</h4>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin:4px 0 8px;">Electric vehicles, battery systems & design.</p>
+            <span class="badge badge-success">+24% YoY Growth</span>
+          </div>
+
+          <div class="card" style="padding:20px;">
+            <i class="fa-solid fa-heart-pulse fa-2x" style="color:#ef4444; margin-bottom:12px;"></i>
+            <h4 style="font-size:1.05rem; font-weight:700;">Healthcare & Pharma</h4>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin:4px 0 8px;">Clinical trials, hospital administration, PV.</p>
+            <span class="badge badge-success">+16% YoY Growth</span>
+          </div>
+
+          <div class="card" style="padding:20px;">
+            <i class="fa-solid fa-wheat-awn fa-2x" style="color:var(--accent); margin-bottom:12px;"></i>
+            <h4 style="font-size:1.05rem; font-weight:700;">Agritech & Agribusiness</h4>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin:4px 0 8px;">Precision farming, agri-banking & logistics.</p>
+            <span class="badge badge-success">+20% YoY Growth</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Popular Career Paths & Section 54: Career Alternatives -->
+    <section style="padding: 60px 0; background-color: var(--bg-surface); border-top:1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Career Explorer</span>
+          <h2 class="section-title">One Qualification → Multiple Career Directions</h2>
+          <p class="section-subtitle">If you studied Mechanical, you aren't restricted to factory maintenance. Transition to CAD design, EV systems, HVAC, or data analytics.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6">
+          <div class="card">
+            <span class="badge badge-primary" style="margin-bottom:10px;">Engineering & Tech</span>
+            <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:8px;">Software Developer</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+              Design and maintain enterprise applications. Open to CSE, IT, ECE, and transition candidates with Java & DSA.
+            </p>
+            <div style="background:var(--bg-alt); padding:10px; border-radius:var(--radius-md); font-size:0.82rem; margin-bottom:16px;">
+              <div>Average Fresher Package: <strong style="color:var(--success);">₹4.5 - ₹9 LPA</strong></div>
+              <div>Demand Outlook: <strong style="color:var(--primary);">High (+22% YoY)</strong></div>
+            </div>
+            <a href="/pages/career-details.html?id=1" class="btn btn-outline-primary btn-sm">Explore Details</a>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-secondary" style="margin-bottom:10px;">Analytics & BI</span>
+            <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:8px;">Data Analyst</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+              Translate raw numbers into executive dashboards. Open to B.Tech, B.Sc, B.Com and MBA graduates with SQL & Power BI.
+            </p>
+            <div style="background:var(--bg-alt); padding:10px; border-radius:var(--radius-md); font-size:0.82rem; margin-bottom:16px;">
+              <div>Average Fresher Package: <strong style="color:var(--success);">₹4.0 - ₹8 LPA</strong></div>
+              <div>Demand Outlook: <strong style="color:var(--primary);">Very High (+28% YoY)</strong></div>
+            </div>
+            <a href="/pages/career-details.html?id=2" class="btn btn-outline-primary btn-sm">Explore Details</a>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-warning" style="margin-bottom:10px;">Core Engineering</span>
+            <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:8px;">Mechanical Design (CAD)</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+              Create 3D parametric models in SolidWorks & AutoCAD with GD&T tolerancing for manufacturing.
+            </p>
+            <div style="background:var(--bg-alt); padding:10px; border-radius:var(--radius-md); font-size:0.82rem; margin-bottom:16px;">
+              <div>Average Fresher Package: <strong style="color:var(--success);">₹3.5 - ₹6.5 LPA</strong></div>
+              <div>Demand Outlook: <strong style="color:var(--primary);">Steady (+12% YoY)</strong></div>
+            </div>
+            <a href="/pages/career-details.html?id=9" class="btn btn-outline-primary btn-sm">Explore Details</a>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:32px;">
+          <a href="/pages/careers.html" class="btn btn-primary">
+            View All 60+ Career Paths <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Trending Jobs Preview (Section 11) -->
+    <section style="padding: 60px 0;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Live Job Portal</span>
+          <h2 class="section-title">Trending Fresher Openings</h2>
+          <p class="section-subtitle">Real opportunities filtered for zero-to-low experience, transparent match calculations, and official application portals.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6" id="home-jobs-preview">
+          <!-- Dynamically populated or rendered from backend -->
+        </div>
+
+        <div style="text-align:center; margin-top:36px;">
+          <a href="/pages/jobs.html" class="btn btn-outline-primary btn-lg">
+            Search All 100+ Live Jobs <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Featured Companies Directory (Section 10) -->
+    <section style="padding: 60px 0; background-color:var(--bg-surface); border-top:1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Company Directory</span>
+          <h2 class="section-title">Top Organizations Hiring From Your Background</h2>
+          <p class="section-subtitle">Explore 30+ leading multinational corporations, PSUs, and fast-growing startups with transparent hiring stages.</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4">
+          <div class="card" style="padding:16px; text-align:center;">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=80&auto=format&fit=crop&q=60" 
+                 alt="TCS" class="company-logo-img" style="margin:0 auto 10px;">
+            <strong style="font-size:0.95rem;">Tata Consultancy Services</strong>
+            <small style="display:block; color:var(--text-muted); margin-bottom:8px;">MNC • 500,000+ Team</small>
+            <span class="demo-tag">DEMO DATA</span>
+          </div>
+
+          <div class="card" style="padding:16px; text-align:center;">
+            <img src="https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?w=80&auto=format&fit=crop&q=60" 
+                 alt="L&T" class="company-logo-img" style="margin:0 auto 10px;">
+            <strong style="font-size:0.95rem;">Larsen & Toubro (L&T)</strong>
+            <small style="display:block; color:var(--text-muted); margin-bottom:8px;">Engineering & Infra</small>
+            <span class="demo-tag">DEMO DATA</span>
+          </div>
+
+          <div class="card" style="padding:16px; text-align:center;">
+            <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=80&auto=format&fit=crop&q=60" 
+                 alt="Dr Reddys" class="company-logo-img" style="margin:0 auto 10px;">
+            <strong style="font-size:0.95rem;">Dr. Reddy's Laboratories</strong>
+            <small style="display:block; color:var(--text-muted); margin-bottom:8px;">Pharma & Formulations</small>
+            <span class="demo-tag">DEMO DATA</span>
+          </div>
+
+          <div class="card" style="padding:16px; text-align:center;">
+            <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=80&auto=format&fit=crop&q=60" 
+                 alt="ITC Agri" class="company-logo-img" style="margin:0 auto 10px;">
+            <strong style="font-size:0.95rem;">ITC Agri Business</strong>
+            <small style="display:block; color:var(--text-muted); margin-bottom:8px;">Agribusiness & Supply Chain</small>
+            <span class="demo-tag">DEMO DATA</span>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:28px;">
+          <a href="/pages/companies.html" class="btn btn-outline">Explore Full Company Directory</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8 & 9: Skill Gap Analyzer & Career Roadmaps Feature Highlight -->
+    <section style="padding: 70px 0; background: linear-gradient(135deg, #1e3a8a, #0f766e); color:#fff;">
+      <div class="container">
+        <div class="grid grid-cols-2 gap-8 items-center">
+          <div>
+            <span style="background:rgba(255,255,255,0.2); padding:4px 12px; border-radius:var(--radius-full); font-size:0.8rem; font-weight:700; text-transform:uppercase;">
+              Unique Preparation Feature
+            </span>
+            <h2 style="font-size:2.4rem; font-weight:900; margin:14px 0 16px; line-height:1.2;">
+              Skill Gap Analyzer +<br>30/60/90 Day Action Plan
+            </h2>
+            <p style="font-size:1.05rem; opacity:0.9; margin-bottom:24px; line-height:1.6;">
+              Input your existing skills and select your dream role. The system instantly highlights your missing competencies, recommended learning order, and provides a structured timeline.
+            </p>
+            <div class="flex gap-3">
+              <a href="/pages/skill-gap.html" class="btn btn-primary" style="background:#fff; color:#1e3a8a;">
+                Analyze My Skill Gap
+              </a>
+              <a href="/pages/roadmap.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.4); color:#fff;">
+                View 90-Day Roadmap
+              </a>
+            </div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.1); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.2); border-radius:var(--radius-lg); padding:28px;">
+            <div style="font-weight:700; font-size:1.1rem; margin-bottom:14px;">Example Skill Gap (Software Dev):</div>
+            <div style="margin-bottom:12px;">
+              <span style="font-size:0.85rem; opacity:0.9;">You Already Have:</span>
+              <div class="flex gap-2 flex-wrap" style="margin-top:6px;">
+                <span class="badge badge-success">✓ Java</span>
+                <span class="badge badge-success">✓ SQL</span>
+                <span class="badge badge-success">✓ HTML/CSS</span>
+              </div>
+            </div>
+            <div>
+              <span style="font-size:0.85rem; opacity:0.9;">Skills to Learn (In Order):</span>
+              <div class="flex gap-2 flex-wrap" style="margin-top:6px;">
+                <span class="badge badge-danger">1. DSA & Problem Solving</span>
+                <span class="badge badge-warning">2. Git & GitHub</span>
+                <span class="badge badge-warning">3. OOP Architecture</span>
+              </div>
+            </div>
+            <div style="margin-top:16px; font-size:0.82rem; opacity:0.8;">
+              <i class="fa-solid fa-clock"></i> Estimated preparation time: <strong>140 hours (~6 weeks at 20 hrs/week)</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 10: "How to Crack This Job" 4-Round Framework (Section 13) -->
+    <section style="padding: 60px 0;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Selection Blueprint</span>
+          <h2 class="section-title">"How to Crack This Job" Framework</h2>
+          <p class="section-subtitle">Every job role comes with a structured 4-round preparation guide so you never walk into an interview unprepared.</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4">
+          <div class="card" style="border-top:4px solid var(--primary);">
+            <div style="font-size:1.5rem; font-weight:900; color:var(--primary); margin-bottom:8px;">Round 1</div>
+            <h4 style="font-size:1.1rem; font-weight:700;">Aptitude & Logic</h4>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin:8px 0 12px;">
+              Percentages, Profit & Loss, Work/Time, Syllogisms, and Data Interpretation speed drills.
+            </p>
+            <span class="badge badge-neutral">14 Days Prep</span>
+          </div>
+
+          <div class="card" style="border-top:4px solid var(--secondary);">
+            <div style="font-size:1.5rem; font-weight:900; color:var(--secondary); margin-bottom:8px;">Round 2</div>
+            <h4 style="font-size:1.1rem; font-weight:700;">Coding & Domain</h4>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin:8px 0 12px;">
+              Two-pointer arrays, linked lists, trees, SQL queries, or CAD assembly drafting.
+            </p>
+            <span class="badge badge-neutral">28 Days Prep</span>
+          </div>
+
+          <div class="card" style="border-top:4px solid var(--accent);">
+            <div style="font-size:1.5rem; font-weight:900; color:var(--accent); margin-bottom:8px;">Round 3</div>
+            <h4 style="font-size:1.1rem; font-weight:700;">Core Technical</h4>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin:8px 0 12px;">
+              OOP principles, DBMS internals, Operating Systems, Computer Networks, or Concrete Tech.
+            </p>
+            <span class="badge badge-neutral">14 Days Prep</span>
+          </div>
+
+          <div class="card" style="border-top:4px solid var(--success);">
+            <div style="font-size:1.5rem; font-weight:900; color:var(--success); margin-bottom:8px;">Round 4</div>
+            <h4 style="font-size:1.1rem; font-weight:700;">HR & Behavioral</h4>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin:8px 0 12px;">
+              STAR method articulation, conflict resolution, project deep dive, and long-term vision.
+            </p>
+            <span class="badge badge-neutral">7 Days Prep</span>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:32px;">
+          <a href="/pages/preparation.html" class="btn btn-outline-primary">
+            Open Interactive Preparation Dashboard <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 11: Government, Private & Startup Opportunities (Section 14, 15, 16, 22) -->
+    <section style="padding: 60px 0; background-color:var(--bg-surface); border-top:1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Sector Discovery</span>
+          <h2 class="section-title">Government, Private & Startup Career Gateways</h2>
+          <p class="section-subtitle">Broaden your horizons across Central/State Government examinations, PSUs, top private enterprises, and hyper-growth startups.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6">
+          <div class="card">
+            <div class="flex items-center gap-3" style="margin-bottom:12px;">
+              <i class="fa-solid fa-landmark fa-2x" style="color:var(--accent);"></i>
+              <div>
+                <h3 style="font-size:1.2rem; font-weight:800;">Government & PSUs</h3>
+                <small style="color:var(--text-muted);">Central, State, Defense & Railways</small>
+              </div>
+            </div>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px; line-height:1.6;">
+              UPSC, SSC CGL, ISRO ICRB, IBPS Agriculture Field Officer, RRB Junior Engineer with official notification links.
+            </p>
+            <a href="/pages/scholarships.html" class="btn btn-outline-primary btn-sm">Explore Govt Exams</a>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center gap-3" style="margin-bottom:12px;">
+              <i class="fa-solid fa-building fa-2x" style="color:var(--primary);"></i>
+              <div>
+                <h3 style="font-size:1.2rem; font-weight:800;">Private Sector MNCs</h3>
+                <small style="color:var(--text-muted);">Global Technology & Core Engineering</small>
+              </div>
+            </div>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px; line-height:1.6;">
+              Scale your career with TCS, Infosys, L&T, Tata Motors, Dr. Reddy's Labs, and Deloitte.
+            </p>
+            <a href="/pages/jobs.html?sector=Private" class="btn btn-outline-primary btn-sm">View Private Jobs</a>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center gap-3" style="margin-bottom:12px;">
+              <i class="fa-solid fa-rocket fa-2x" style="color:var(--secondary);"></i>
+              <div>
+                <h3 style="font-size:1.2rem; font-weight:800;">Startups & Unicorns</h3>
+                <small style="color:var(--text-muted);">Fast Execution & Modern Stacks</small>
+              </div>
+            </div>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px; line-height:1.6;">
+              Accelerated career growth with Swiggy, Zerodha, Freshworks, and early-stage innovators.
+            </p>
+            <a href="/pages/jobs.html?sector=Startup" class="btn btn-outline-primary btn-sm">View Startup Roles</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 12: How CareerPath Works (Section 2 & 19) -->
+    <section style="padding: 60px 0;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Seamless Journey</span>
+          <h2 class="section-title">How CareerPath Guides You to Success</h2>
+          <p class="section-subtitle">A connected, step-by-step methodology built for non-campus and off-campus aspirants.</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4" style="text-align:center;">
+          <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:24px 16px;">
+            <div style="width:48px; height:48px; border-radius:50%; background:var(--primary-light); color:var(--primary); display:flex; align-items:center; justify-content:center; margin:0 auto 12px; font-weight:800; font-size:1.1rem;">
+              1
+            </div>
+            <h4 style="font-size:1.05rem; font-weight:700; margin-bottom:6px;">Select Degree</h4>
+            <p style="font-size:0.82rem; color:var(--text-muted);">Pick qualification, stream, and core interests.</p>
+          </div>
+
+          <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:24px 16px;">
+            <div style="width:48px; height:48px; border-radius:50%; background:var(--secondary); color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 12px; font-weight:800; font-size:1.1rem;">
+              2
+            </div>
+            <h4 style="font-size:1.05rem; font-weight:700; margin-bottom:6px;">Bridge Skill Gap</h4>
+            <p style="font-size:0.82rem; color:var(--text-muted);">Identify missing skills and follow curated guides.</p>
+          </div>
+
+          <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:24px 16px;">
+            <div style="width:48px; height:48px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 12px; font-weight:800; font-size:1.1rem;">
+              3
+            </div>
+            <h4 style="font-size:1.05rem; font-weight:700; margin-bottom:6px;">Build ATS Resume</h4>
+            <p style="font-size:0.82rem; color:var(--text-muted);">Format single-page resume with verified projects.</p>
+          </div>
+
+          <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:24px 16px;">
+            <div style="width:48px; height:48px; border-radius:50%; background:var(--success); color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 12px; font-weight:800; font-size:1.1rem;">
+              4
+            </div>
+            <h4 style="font-size:1.05rem; font-weight:700; margin-bottom:6px;">Track & Prepare</h4>
+            <p style="font-size:0.82rem; color:var(--text-muted);">Track applications on Kanban and practice mock rounds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 13: Testimonials (Section 20) -->
+    <section style="padding: 60px 0; background-color:var(--bg-surface); border-top:1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Student Success Stories</span>
+          <h2 class="section-title">Proof That Your Degree Doesn't Restrict You</h2>
+          <p class="section-subtitle">Real experiences from students who transitioned to fulfilling roles outside campus placements.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6">
+          <div class="card">
+            <p style="font-style:italic; font-size:0.9rem; color:var(--text-muted); line-height:1.6; margin-bottom:16px;">
+              "I completed B.Tech Mechanical and had no campus placement offer. CareerPath showed me how my CAD and SQL analytical skills could land me an industrial systems analyst position at Tata Motors. The 90-day plan gave me exact direction."
+            </p>
+            <div class="flex items-center gap-3">
+              <div style="width:40px; height:40px; border-radius:50%; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700;">AS</div>
+              <div>
+                <strong style="font-size:0.95rem; display:block;">Ankit Sharma</strong>
+                <small style="color:var(--text-muted);">Mechanical Engineer → Systems Analyst</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <p style="font-style:italic; font-size:0.9rem; color:var(--text-muted); line-height:1.6; margin-bottom:16px;">
+              "As a B.Sc Agriculture graduate, I assumed my only option was pesticide sales. Through CareerPath, I prepared for the IBPS Agriculture Field Officer exam and understood how precision farming data analysis works. I cleared the exam in my first attempt!"
+            </p>
+            <div class="flex items-center gap-3">
+              <div style="width:40px; height:40px; border-radius:50%; background:var(--secondary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700;">KV</div>
+              <div>
+                <strong style="font-size:0.95rem; display:block;">Kavita Verma</strong>
+                <small style="color:var(--text-muted);">B.Sc Agriculture → Bank AFO Officer</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <p style="font-style:italic; font-size:0.9rem; color:var(--text-muted); line-height:1.6; margin-bottom:16px;">
+              "The ATS Resume Analyzer and Skill Gap tool changed everything for me. I was missing Docker and SQL window functions on my resume. Within 4 weeks of focused learning, I received 3 interview calls and joined Freshworks as a Junior Engineer."
+            </p>
+            <div class="flex items-center gap-3">
+              <div style="width:40px; height:40px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700;">PR</div>
+              <div>
+                <strong style="font-size:0.95rem; display:block;">Pradeep Reddy</strong>
+                <small style="color:var(--text-muted);">BCA Graduate → Software Engineer</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 14: Frequently Asked Questions (Section 21) -->
+    <section style="padding: 60px 0;">
+      <div class="container" style="max-width:850px;">
+        <div class="section-header">
+          <span class="section-tag">Common Inquiries</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <div class="card" style="padding:20px;">
+            <h4 style="font-size:1.05rem; font-weight:700; margin-bottom:6px;">Is CareerPath just another job board?</h4>
+            <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6;">
+              No. CareerPath is a unified <strong>Career Discovery + Skill Gap + 90-Day Preparation + ATS Resume + Application Tracker</strong> platform. It helps you understand what careers suit your qualification, what skills you are missing, and how to crack interview rounds step by step.
+            </p>
+          </div>
+
+          <div class="card" style="padding:20px;">
+            <h4 style="font-size:1.05rem; font-weight:700; margin-bottom:6px;">Does a high match percentage guarantee a job?</h4>
+            <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6;">
+              No. CareerPath transparently calculates alignment based on qualifications, coursework, and skills. Selection depends entirely on candidate performance in company assessments and interviews.
+            </p>
+          </div>
+
+          <div class="card" style="padding:20px;">
+            <h4 style="font-size:1.05rem; font-weight:700; margin-bottom:6px;">Can non-CS students prepare for software or data careers?</h4>
+            <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6;">
+              Yes! Many technology companies hire candidates from Mechanical, Civil, Electrical, and Sciences if they exhibit strong programming fundamentals, SQL proficiency, and real-world project portfolios.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 15: Call to Action (Section 22) -->
+    <section style="padding: 60px 0; background: linear-gradient(135deg, var(--primary), var(--secondary)); color:#fff; text-align:center;">
+      <div class="container">
+        <h2 style="font-size:2.4rem; font-weight:900; margin-bottom:14px;">
+          Start Building Your Off-Campus Career Path Today
+        </h2>
+        <p style="font-size:1.15rem; max-width:650px; margin:0 auto 28px; opacity:0.95;">
+          Join thousands of graduates discovering careers designed around their qualification.
+        </p>
+        <div class="flex justify-center gap-4 flex-wrap">
+          <a href="/pages/register.html" class="btn btn-primary btn-lg" style="background:#fff; color:var(--primary);">
+            Create Free Student Account
+          </a>
+          <a href="/pages/quiz.html" class="btn btn-outline btn-lg" style="border-color:#fff; color:#fff;">
+            Take 2-Minute Career Quiz
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Section 16: Comprehensive Footer (Section 23) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="/index.html" class="brand-logo" style="margin-bottom:14px;">
+            <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <span>Career<span style="color:var(--primary);">Path</span></span>
+          </a>
+          <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6; margin-bottom:16px;">
+            "Your Qualification Is Not Your Limitation." A complete career discovery, job readiness, and skill-gap preparation platform.
+          </p>
+          <div class="flex gap-3">
+            <a href="#" class="icon-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="icon-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="icon-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Discovery</h4>
+          <ul class="footer-links">
+            <li><a href="/pages/qualifications.html" class="footer-link">By Qualification</a></li>
+            <li><a href="/pages/careers.html" class="footer-link">Career Paths</a></li>
+            <li><a href="/pages/companies.html" class="footer-link">Company Directory</a></li>
+            <li><a href="/pages/jobs.html" class="footer-link">Job Portal</a></li>
+            <li><a href="/pages/quiz.html" class="footer-link">Career Quiz</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Preparation</h4>
+          <ul class="footer-links">
+            <li><a href="/pages/skill-gap.html" class="footer-link">Skill Gap Analyzer</a></li>
+            <li><a href="/pages/roadmap.html" class="footer-link">30/60/90 Day Plan</a></li>
+            <li><a href="/pages/resume.html" class="footer-link">ATS Resume Builder</a></li>
+            <li><a href="/pages/preparation.html" class="footer-link">Interview Question Bank</a></li>
+            <li><a href="/pages/applications.html" class="footer-link">Application Tracker</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Portals & Portfolios</h4>
+          <ul class="footer-links">
+            <li><a href="/pages/dashboard.html" class="footer-link">Student Dashboard</a></li>
+            <li><a href="/pages/admin.html" class="footer-link">Administrator Portal</a></li>
+            <li><a href="/pages/scholarships.html" class="footer-link">Scholarships & Govt Exams</a></li>
+            <li><a href="/pages/about.html" class="footer-link">About Project Vision</a></li>
+          </ul>
+          <div style="margin-top:14px; font-size:0.75rem; color:var(--text-muted);">
+            <span class="demo-tag">DEMO DATASET</span><br>
+            Replace with verified sources prior to production.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 CareerPath Platform. All rights reserved. Full-Stack Academic Portfolio Project.</div>
+        <div class="flex gap-4">
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms of Service</a>
+          <a href="#" class="footer-link">API Docs</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    // Load 3 sample preview jobs on home page
+    document.addEventListener('DOMContentLoaded', async () => {
+      const container = document.getElementById('home-jobs-preview');
+      if (!container) return;
+      try {
+        const res = await window.api.get('/jobs', { fresher_only: '1' });
+        if (res.success && res.data) {
+          container.innerHTML = res.data.slice(0, 3).map(j => `
+            <div class="job-card">
+              <div>
+                <div class="job-card-header">
+                  <div class="flex items-center gap-3">
+                    <img src="${j.company_logo}" alt="${j.company_name}" class="company-logo-img" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png'">
+                    <div>
+                      <h4 style="font-size:1.1rem; font-weight:700;"><a href="/pages/job-details.html?id=${j.id}" style="color:inherit;">${j.title}</a></h4>
+                      <small style="color:var(--text-muted); font-weight:600;">${j.company_name}</small>
+                    </div>
+                  </div>
+                  <span class="demo-tag">DEMO</span>
+                </div>
+                <div class="job-meta-row">
+                  <div><i class="fa-solid fa-location-dot"></i> ${j.location}</div>
+                  <div><i class="fa-solid fa-indian-rupee-sign"></i> ${j.salary_range}</div>
+                </div>
+                <div class="skill-tags">
+                  ${(j.skills || []).slice(0, 3).map(s => `<span class="skill-tag">${s.name}</span>`).join('')}
+                </div>
+              </div>
+              <div class="flex items-center justify-between" style="border-top:1px solid var(--border-color); padding-top:12px; margin-top:12px;">
+                <span class="badge badge-success"><i class="fa-solid fa-seedling"></i> Fresher</span>
+                <a href="/pages/job-details.html?id=${j.id}" class="btn btn-outline-primary btn-sm">View Job</a>
+              </div>
+            </div>
+          `).join('');
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    });
+  </script>
+</body>
+</html>

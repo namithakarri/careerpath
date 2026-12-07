@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Portal – CareerPath</title>
+  <meta name="description" content="Search and filter 100+ job openings by qualification, experience, location, industry, and skills. Transparent match scoring.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <style>
+    .jobs-layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
+    .filter-sidebar { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; position: sticky; top: calc(var(--header-height) + 20px); }
+    .filter-section { margin-bottom: 20px; }
+    .filter-section h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 8px; color: var(--text-main); }
+    .filter-section .form-select, .filter-section .form-input { font-size: 0.88rem; padding: 8px 12px; }
+    .filter-check { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--text-muted); margin-bottom: 6px; cursor: pointer; }
+    .filter-check input { accent-color: var(--primary); }
+    .jobs-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .jobs-count { font-size: 0.92rem; color: var(--text-muted); }
+    .job-list { display: flex; flex-direction: column; gap: 16px; }
+    @media (max-width: 768px) {
+      .jobs-layout { grid-template-columns: 1fr; }
+      .filter-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <span>Career<span style="color:var(--primary);">Path</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/pages/qualifications.html" class="nav-link">Qualifications</a></li>
+        <li><a href="/pages/careers.html" class="nav-link">Careers</a></li>
+        <li><a href="/pages/companies.html" class="nav-link">Companies</a></li>
+        <li><a href="/pages/jobs.html" class="nav-link active">Jobs</a></li>
+        <li><a href="/pages/skill-gap.html" class="nav-link">Skill Gap</a></li>
+        <li><a href="/pages/resume.html" class="nav-link">Resume</a></li>
+        <li><a href="/pages/applications.html" class="nav-link">Applications</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <div id="nav-auth-container"><a href="/pages/login.html" class="btn btn-outline btn-sm">Sign In</a></div>
+        <button class="mobile-toggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="section-header" style="margin-top:10px;">
+        <span class="section-tag">Live Job Portal</span>
+        <h1 class="section-title">Find Jobs Matched to Your Profile</h1>
+        <p class="section-subtitle">Filter by qualification, experience, location, industry, and skills. Every job shows transparent match scoring.</p>
+      </div>
+
+      <div class="jobs-layout">
+        <!-- Filter Sidebar -->
+        <aside class="filter-sidebar">
+          <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:16px;"><i class="fa-solid fa-sliders"></i> Filters</h3>
+
+          <div class="filter-section">
+            <h4>Search</h4>
+            <input type="text" id="job-search" class="form-input" placeholder="Job title, skill, company...">
+          </div>
+
+          <div class="filter-section">
+            <h4>Experience</h4>
+            <label class="filter-check"><input type="checkbox" id="filter-fresher" checked> Fresher Friendly</label>
+            <label class="filter-check"><input type="checkbox" id="filter-exp-1-3"> 1-3 Years</label>
+            <label class="filter-check"><input type="checkbox" id="filter-exp-3-5"> 3-5 Years</label>
+          </div>
+
+          <div class="filter-section">
+            <h4>Job Type</h4>
+            <select id="filter-job-type" class="form-select">
+              <option value="">All Types</option>
+              <option value="Full-Time">Full-Time</option>
+              <option value="Part-Time">Part-Time</option>
+              <option value="Internship">Internship</option>
+              <option value="Contract">Contract</option>
+            </select>
+          </div>
+
+          <div class="filter-section">
+            <h4>Workplace</h4>
+            <select id="filter-workplace" class="form-select">
+              <option value="">All</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="On-site">On-site</option>
+            </select>
+          </div>
+
+          <div class="filter-section">
+            <h4>Sector</h4>
+            <select id="filter-sector" class="form-select">
+              <option value="">All Sectors</option>
+              <option value="Private">Private</option>
+              <option value="Government">Government</option>
+              <option value="Startup">Startup</option>
+              <option value="PSU">PSU</option>
+            </select>
+          </div>
+
+          <div class="filter-section">
+            <h4>Location</h4>
+            <input type="text" id="filter-location" class="form-input" placeholder="City or state...">
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;" id="apply-filters-btn">
+            <i class="fa-solid fa-filter"></i> Apply Filters
+          </button>
+          <button class="btn btn-outline btn-sm" style="width:100%; margin-top:8px;" id="clear-filters-btn">Clear All</button>
+        </aside>
+
+        <!-- Job Results -->
+        <div>
+          <div class="jobs-header">
+            <span class="jobs-count" id="jobs-count">Loading jobs...</span>
+            <select id="jobs-sort" class="form-select" style="width:auto; padding:6px 12px; font-size:0.85rem; border-radius:var(--radius-full);">
+              <option value="latest">Latest First</option>
+              <option value="match">Best Match</option>
+              <option value="salary">Highest Salary</option>
+            </select>
+          </div>
+
+          <div class="job-list" id="jobs-list">
+            <div class="card" style="text-align:center; padding:40px;">
+              <i class="fa-solid fa-spinner fa-spin fa-2x" style="color:var(--primary); margin-bottom:12px;"></i>
+              <p style="color:var(--text-muted);">Loading job openings...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 CareerPath Platform. All rights reserved.</div>
+        <div class="flex gap-4">
+          <a href="/index.html" class="footer-link">Home</a>
+          <a href="/pages/careers.html" class="footer-link">Careers</a>
+          <a href="/pages/companies.html" class="footer-link">Companies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/jobs.js"></script>
+</body>
+</html>

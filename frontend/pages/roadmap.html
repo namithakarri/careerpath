@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Roadmap & 30/60/90 Day Plan – CareerPath</title>
+  <meta name="description" content="Personalized career preparation roadmap with 30-Day Foundation, 60-Day Skill Building, and 90-Day Placement Application milestones.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <span>Career<span style="color:var(--primary);">Path</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/pages/qualifications.html" class="nav-link">Qualifications</a></li>
+        <li><a href="/pages/careers.html" class="nav-link">Careers</a></li>
+        <li><a href="/pages/companies.html" class="nav-link">Companies</a></li>
+        <li><a href="/pages/jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="/pages/skill-gap.html" class="nav-link">Skill Gap</a></li>
+        <li><a href="/pages/roadmap.html" class="nav-link active">Roadmap</a></li>
+        <li><a href="/pages/resume.html" class="nav-link">Resume Studio</a></li>
+        <li><a href="/pages/applications.html" class="nav-link">Applications</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <div id="nav-auth-container"></div>
+        <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container" style="max-width:960px;">
+      <div class="section-header">
+        <span class="section-tag">Section 16 & 17 • Execution Blueprint</span>
+        <h1 class="section-title" id="roadmap-title">Personalized 30 / 60 / 90 Day Career Roadmap</h1>
+        <p class="section-subtitle">
+          Track progress from ground-zero foundations, to technical projects, through aptitude speed drills and placement applications.
+        </p>
+      </div>
+
+      <!-- Roadmap Controls & Progress Bar -->
+      <div class="card" style="margin-bottom:28px;">
+        <div class="flex items-center justify-between flex-wrap gap-4" style="margin-bottom:16px;">
+          <div>
+            <label class="form-label">Select Target Role Roadmap</label>
+            <select id="roadmap-role-select" class="form-select" style="min-width:300px;">
+              <option value="1">Software Developer (90-Day Plan)</option>
+            </select>
+          </div>
+          <div style="text-align:right;">
+            <span id="roadmap-progress-percent" style="font-size:1.25rem; font-weight:800; color:var(--primary);">
+              0% Complete
+            </span>
+          </div>
+        </div>
+
+        <div class="progress-bar-container" style="height:12px;">
+          <div id="roadmap-progress-bar" class="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Steps Timeline Container -->
+      <div id="roadmap-steps-container">
+        <!-- Rendered by js/roadmap.js -->
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="text-align:center;">
+      <p style="color:var(--text-muted); font-size:0.85rem;">&copy; 2026 CareerPath. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/roadmap.js"></script>
+</body>
+</html>

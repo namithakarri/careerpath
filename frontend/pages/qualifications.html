@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qualification Explorer – CareerPath</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <span>Career<span style="color:var(--primary);">Path</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/pages/qualifications.html" class="nav-link active">Qualifications</a></li>
+        <li><a href="/pages/careers.html" class="nav-link">Careers</a></li>
+        <li><a href="/pages/companies.html" class="nav-link">Companies</a></li>
+        <li><a href="/pages/jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="/pages/skill-gap.html" class="nav-link">Skill Gap</a></li>
+        <li><a href="/pages/roadmap.html" class="nav-link">Roadmap</a></li>
+        <li><a href="/pages/resume.html" class="nav-link">Resume</a></li>
+        <li><a href="/pages/applications.html" class="nav-link">Applications</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <div id="nav-auth-container"></div>
+        <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Section 8 • Interactive Discovery</span>
+        <h1 class="section-title">Interactive Qualification Explorer</h1>
+        <p class="section-subtitle">
+          Follow the step-by-step path: Select your qualification and specialization to reveal matching corporate roles, government exams, and skill paths.
+        </p>
+      </div>
+
+      <!-- Step-by-Step Flow Controls (Section 8) -->
+      <div class="card" style="margin-bottom:32px;">
+        <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:16px;">
+          <i class="fa-solid fa-sliders" style="color:var(--primary); margin-right:8px;"></i>
+          Filter Your Degree Profile
+        </h3>
+        <div class="grid grid-cols-4 gap-4">
+          <div class="form-group">
+            <label class="form-label">1. Select Qualification</label>
+            <select id="explorer-qual-select" class="form-select">
+              <option value="">Loading Qualifications...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">2. Select Specialization</label>
+            <select id="explorer-spec-select" class="form-select">
+              <option value="">All Streams</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">3. Experience Level</label>
+            <select id="explorer-exp-select" class="form-select">
+              <option value="Fresher">Fresher (0 Years)</option>
+              <option value="1-2 Years">1-2 Years Experience</option>
+              <option value="3-5 Years">3-5 Years</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">4. Action</label>
+            <button id="explorer-submit-btn" class="btn btn-primary" style="width:100%; height:44px;">
+              View Career Opportunities
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Qualification Overview Results Container -->
+      <div id="qualification-results-container">
+        <!-- Rendered via JavaScript -->
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="text-align:center;">
+      <p style="color:var(--text-muted); font-size:0.85rem;">&copy; 2026 CareerPath. All demo data labeled DEMO DATA.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const qualSelect = document.getElementById('explorer-qual-select');
+      const specSelect = document.getElementById('explorer-spec-select');
+      const submitBtn = document.getElementById('explorer-submit-btn');
+      const container = document.getElementById('qualification-results-container');
+
+      let qualificationsData = [];
+
+      try {
+        const res = await window.api.get('/qualifications');
+        if (res.success) {
+          qualificationsData = res.data;
+          qualSelect.innerHTML = qualificationsData.map(q => `
+            <option value="${q.id}">${q.name} (${q.category})</option>
+          `).join('');
+
+          updateSpecializations();
+          loadQualificationDetails(qualSelect.value || 1);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+
+      qualSelect.addEventListener('change', () => {
+        updateSpecializations();
+      });
+
+      submitBtn.addEventListener('click', () => {
+        loadQualificationDetails(qualSelect.value);
+      });
+
+      function updateSpecializations() {
+        const selectedId = parseInt(qualSelect.value, 10);
+        const qual = qualificationsData.find(q => q.id === selectedId);
+        if (qual && qual.specializations) {
+          specSelect.innerHTML = '<option value="">All Streams</option>' + qual.specializations.map(s => `
+            <option value="${s.id}">${s.name}</option>
+          `).join('');
+        }
+      }
+
+      async function loadQualificationDetails(id) {
+        container.innerHTML = '<div style="text-align:center; padding:40px;"><i class="fa-solid fa-spinner fa-spin fa-2x"></i> Loading qualification pathways...</div>';
+        try {
+          const res = await window.api.get(`/qualifications/${id}`);
+          if (res.success) {
+            renderQualificationView(res.data);
+          }
+        } catch (e) {
+          container.innerHTML = '<div style="color:var(--danger); text-align:center; padding:40px;">Error loading qualification.</div>';
+        }
+      }
+
+      function renderQualificationView(data) {
+        const careersHtml = (data.career_options || []).map(c => `
+          <div class="card" style="padding:18px;">
+            <div class="flex items-center justify-between" style="margin-bottom:8px;">
+              <span class="badge badge-success">${c.suitability_level}</span>
+              <span class="demo-tag">DEMO</span>
+            </div>
+            <h4 style="font-size:1.15rem; font-weight:700;"><a href="/pages/career-details.html?id=${c.id}">${c.title}</a></h4>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin:6px 0 12px;">${c.daily_responsibilities || c.overview}</p>
+            <div class="flex justify-between items-center" style="border-top:1px solid var(--border-color); padding-top:10px; font-size:0.82rem;">
+              <span>Fresher Avg: <strong style="color:var(--success);">${c.avg_fresher_salary}</strong></span>
+              <a href="/pages/career-details.html?id=${c.id}" class="btn btn-outline-primary btn-sm">Explore</a>
+            </div>
+          </div>
+        `).join('');
+
+        const companiesHtml = (data.top_hiring_companies || []).map(comp => `
+          <a href="/pages/company-details.html?id=${comp.id}" class="card" style="padding:14px; text-decoration:none;">
+            <div class="flex items-center gap-3">
+              <img src="${comp.logo_url}" alt="${comp.name}" class="company-logo-img" style="width:40px; height:40px;" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png'">
+              <div>
+                <strong style="font-size:0.92rem; color:var(--text-main);">${comp.name}</strong>
+                <small style="display:block; color:var(--text-muted);">${comp.company_type}</small>
+              </div>
+            </div>
+          </a>
+        `).join('');
+
+        const govtHtml = (data.government_opportunities || []).map(g => `
+          <div style="background:var(--bg-alt); padding:14px; border-radius:var(--radius-md); margin-bottom:10px;">
+            <div class="flex items-center justify-between">
+              <strong>${g.exam_title}</strong>
+              <span class="badge badge-warning">${g.category}</span>
+            </div>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin:4px 0;">Organized by: ${g.organization} • Pay: ${g.salary_scale}</p>
+            <small style="color:var(--text-muted);">Application: ${g.application_window}</small>
+          </div>
+        `).join('');
+
+        container.innerHTML = `
+          <div class="card" style="margin-bottom:24px;">
+            <div class="flex items-center justify-between flex-wrap gap-4" style="margin-bottom:14px;">
+              <div>
+                <div class="flex items-center gap-3">
+                  <span class="badge badge-primary">${data.category}</span>
+                  <span class="badge badge-neutral">${data.duration_years} Years Duration</span>
+                </div>
+                <h2 style="font-size:2rem; font-weight:800; margin-top:8px;">${data.name}</h2>
+              </div>
+              <div class="flex gap-2">
+                <a href="/pages/skill-gap.html" class="btn btn-secondary">Analyze Skill Gap</a>
+                <a href="/pages/jobs.html" class="btn btn-primary">Find Jobs for this Degree</a>
+              </div>
+            </div>
+            <p style="color:var(--text-muted); line-height:1.7; font-size:1.05rem; margin-bottom:20px;">
+              ${data.description}
+            </p>
+
+            <!-- Popular Specializations -->
+            <div style="margin-bottom:28px;">
+              <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:12px;">Specializations Supported (${data.specializations.length})</h3>
+              <div class="flex flex-wrap gap-2">
+                ${data.specializations.map(s => `<span class="badge badge-neutral" style="font-size:0.85rem; padding:6px 14px;">${s.name}</span>`).join('')}
+              </div>
+            </div>
+
+            <!-- Direct & Alternative Career Paths -->
+            <div style="margin-bottom:32px;">
+              <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:16px;">
+                <i class="fa-solid fa-compass" style="color:var(--primary); margin-right:8px;"></i>
+                Career Opportunities Aligned with ${data.name}
+              </h3>
+              <div class="grid grid-cols-3 gap-4">
+                ${careersHtml}
+              </div>
+            </div>
+
+            <!-- Top Hiring Companies -->
+            <div style="margin-bottom:32px;">
+              <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:16px;">
+                <i class="fa-solid fa-building" style="color:var(--secondary); margin-right:8px;"></i>
+                Enterprises Hiring from this Background
+              </h3>
+              <div class="grid grid-cols-3 gap-3">
+                ${companiesHtml}
+              </div>
+            </div>
+
+            <!-- Sector Gateways: Govt, Private, Higher Studies -->
+            <div class="grid grid-cols-2 gap-6" style="border-top:1px solid var(--border-color); padding-top:24px;">
+              <div>
+                <h4 style="font-size:1.1rem; font-weight:700; margin-bottom:12px;">
+                  <i class="fa-solid fa-landmark" style="color:var(--accent); margin-right:6px;"></i> Government Examinations Aligned
+                </h4>
+                <div>
+                  ${govtHtml || '<p style="color:var(--text-muted);">Standard Central & State graduate examinations apply.</p>'}
+                </div>
+              </div>
+
+              <div>
+                <h4 style="font-size:1.1rem; font-weight:700; margin-bottom:12px;">
+                  <i class="fa-solid fa-graduation-cap" style="color:var(--primary); margin-right:6px;"></i> Higher Studies & Entrepreneurship
+                </h4>
+                <div style="background:var(--bg-alt); padding:16px; border-radius:var(--radius-md);">
+                  <p style="font-size:0.85rem; color:var(--text-main); font-weight:600; margin-bottom:8px;">Postgraduate Specializations:</p>
+                  <ul style="padding-left:20px; font-size:0.82rem; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">
+                    ${(data.sector_opportunities.higher_studies || []).map(h => `<li>${h}</li>`).join('')}
+                  </ul>
+                  <p style="font-size:0.85rem; color:var(--text-main); font-weight:600; margin-bottom:4px;">Freelancing & Ventures:</p>
+                  <p style="font-size:0.82rem; color:var(--text-muted);">${data.sector_opportunities.freelance_entrepreneurship}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>

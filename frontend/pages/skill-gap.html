@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Gap Analyzer – CareerPath</title>
+  <meta name="description" content="Identify missing skills, learning order, estimated hours and portfolio project recommendations for any job role.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <span>Career<span style="color:var(--primary);">Path</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/pages/qualifications.html" class="nav-link">Qualifications</a></li>
+        <li><a href="/pages/careers.html" class="nav-link">Careers</a></li>
+        <li><a href="/pages/companies.html" class="nav-link">Companies</a></li>
+        <li><a href="/pages/jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="/pages/skill-gap.html" class="nav-link active">Skill Gap</a></li>
+        <li><a href="/pages/roadmap.html" class="nav-link">Roadmap</a></li>
+        <li><a href="/pages/resume.html" class="nav-link">Resume Studio</a></li>
+        <li><a href="/pages/applications.html" class="nav-link">Applications</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <div id="nav-auth-container"></div>
+        <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Section 14 • Gap Diagnosis</span>
+        <h1 class="section-title">Interactive Skill Gap Analyzer</h1>
+        <p class="section-subtitle">
+          Select your target role and check the skills you already possess. CareerPath calculates your readiness score and outputs an ordered learning curriculum with portfolio projects.
+        </p>
+      </div>
+
+      <div class="card" style="margin-bottom:32px;">
+        <div class="flex items-center justify-between flex-wrap gap-4" style="margin-bottom:20px;">
+          <div>
+            <label class="form-label" style="font-size:1rem; font-weight:700;">Select Target Career Role</label>
+            <select id="target-role-select" class="form-select" style="min-width:320px;">
+              <option value="1">Software Developer (Engineering)</option>
+            </select>
+          </div>
+          <div style="flex:1; max-width:360px;">
+            <label class="form-label">Filter Skills by Name</label>
+            <input type="text" id="skill-search-input" class="form-input" placeholder="Search skills (e.g., Python, SQL, CAD)...">
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between" style="margin-bottom:12px;">
+            <span style="font-weight:700; font-size:0.95rem;">Select Your Current Skills:</span>
+            <small style="color:var(--text-muted);">Check all technologies/tools you have worked with</small>
+          </div>
+          <div id="skill-selector-container" class="grid grid-cols-3 gap-2" style="max-height:280px; overflow-y:auto; padding:6px; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--bg-alt);">
+            <!-- Rendered by js/skill-gap.js -->
+          </div>
+        </div>
+
+        <div style="margin-top:24px; text-align:center;">
+          <button id="analyze-gap-btn" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-calculator"></i> Analyze My Skill Gap
+          </button>
+        </div>
+      </div>
+
+      <!-- Analysis Results Container -->
+      <div id="gap-results-container">
+        <!-- Rendered by js/skill-gap.js -->
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="text-align:center;">
+      <p style="color:var(--text-muted); font-size:0.85rem;">&copy; 2026 CareerPath. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/skill-gap.js"></script>
+</body>
+</html>

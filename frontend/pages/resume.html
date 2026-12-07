@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATS Resume Studio & JD Analyzer – CareerPath</title>
+  <meta name="description" content="Build an ATS-optimized, single-page resume with multiple templates, live preview, PDF export, and Job Description keyword analyzer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar no-print">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <span>Career<span style="color:var(--primary);">Path</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/pages/qualifications.html" class="nav-link">Qualifications</a></li>
+        <li><a href="/pages/careers.html" class="nav-link">Careers</a></li>
+        <li><a href="/pages/companies.html" class="nav-link">Companies</a></li>
+        <li><a href="/pages/jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="/pages/skill-gap.html" class="nav-link">Skill Gap</a></li>
+        <li><a href="/pages/roadmap.html" class="nav-link">Roadmap</a></li>
+        <li><a href="/pages/resume.html" class="nav-link active">Resume Studio</a></li>
+        <li><a href="/pages/applications.html" class="nav-link">Applications</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <div id="nav-auth-container"></div>
+        <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="section-header no-print">
+        <span class="section-tag">Section 18 & 19 • ATS Optimization</span>
+        <h1 class="section-title">ATS Resume Studio & Job Description Matcher</h1>
+        <p class="section-subtitle">
+          Design clean, applicant-tracking-system friendly single-page resumes. Run instant keyword comparison against any job description to uncover missing keywords.
+        </p>
+      </div>
+
+      <!-- Action Toolbar -->
+      <div class="card no-print" style="margin-bottom:24px; padding:16px 20px;">
+        <div class="flex items-center justify-between flex-wrap gap-4">
+          <div class="flex items-center gap-3">
+            <label class="form-label" style="margin:0;">Template Style:</label>
+            <select id="resume-template-select" class="form-select" style="width:160px; padding:6px 12px;">
+              <option value="modern">Modern (Inter)</option>
+              <option value="classic">Classic (Serif)</option>
+            </select>
+          </div>
+
+          <div class="flex gap-2">
+            <button id="open-jd-analyzer-btn" class="btn btn-secondary">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Compare with Job Description
+            </button>
+            <button id="save-resume-btn" class="btn btn-outline">
+              <i class="fa-regular fa-floppy-disk"></i> Save Resume
+            </button>
+            <button id="print-resume-btn" class="btn btn-primary">
+              <i class="fa-solid fa-file-pdf"></i> Download / Print PDF
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column Layout: Form inputs on left, Live Sheet Preview on right -->
+      <div class="resume-builder-layout">
+        <!-- Left: Form Editor -->
+        <div class="no-print">
+          <form id="resume-editor-form" class="card">
+            <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:16px;">1. Personal & Contact Info</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" id="res-name" class="form-input">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" id="res-email" class="form-input">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone</label>
+                <input type="text" id="res-phone" class="form-input">
+              </div>
+              <div class="form-group">
+                <label class="form-label">LinkedIn Profile URL</label>
+                <input type="text" id="res-linkedin" class="form-input">
+              </div>
+              <div class="form-group" style="grid-column: 1/-1;">
+                <label class="form-label">GitHub / Portfolio URL</label>
+                <input type="text" id="res-github" class="form-input">
+              </div>
+            </div>
+
+            <h3 style="font-size:1.15rem; font-weight:700; margin:16px 0 10px;">2. Professional Summary</h3>
+            <div class="form-group">
+              <textarea id="res-summary" class="form-textarea" rows="3"></textarea>
+            </div>
+
+            <h3 style="font-size:1.15rem; font-weight:700; margin:16px 0 10px;">3. Technical Skills (Comma Separated)</h3>
+            <div class="form-group">
+              <textarea id="res-skills" class="form-textarea" rows="2"></textarea>
+            </div>
+
+            <h3 style="font-size:1.15rem; font-weight:700; margin:16px 0 10px;">4. Certifications & Achievements</h3>
+            <div class="form-group">
+              <textarea id="res-certifications" class="form-textarea" rows="2"></textarea>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Live Printable Preview Sheet -->
+        <div>
+          <div id="resume-live-preview" class="resume-preview-sheet modern">
+            <!-- Rendered live by js/resume.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal: Resume vs Job Description Keyword Analyzer (Section 19) -->
+  <div id="jd-analyzer-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width:760px;">
+      <button id="close-jd-analyzer-btn" class="modal-close">&times;</button>
+      <h2 style="font-size:1.5rem; font-weight:800; margin-bottom:8px;">
+        <i class="fa-solid fa-magnifying-glass-chart" style="color:var(--primary); margin-right:8px;"></i>
+        ATS Resume vs Job Description Analyzer
+      </h2>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:18px;">
+        Paste the target job opening's description below. The engine extracts required keywords and calculates your ATS compatibility score.
+      </p>
+
+      <div class="form-group">
+        <label class="form-label">Your Resume Text</label>
+        <textarea id="analyzer-resume-text" class="form-textarea" rows="4" placeholder="Your resume text..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Target Job Description (JD)</label>
+        <textarea id="analyzer-jd-text" class="form-textarea" rows="5" placeholder="Paste full job description from TCS, Infosys, Amazon, etc..."></textarea>
+      </div>
+
+      <div style="text-align:right;">
+        <button id="run-jd-analysis-btn" class="btn btn-primary">
+          Run ATS Analysis & Extract Missing Keywords
+        </button>
+      </div>
+
+      <div id="jd-results-container">
+        <!-- Rendered by js/resume.js -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer no-print">
+    <div class="container" style="text-align:center;">
+      <p style="color:var(--text-muted); font-size:0.85rem;">&copy; 2026 CareerPath ATS Resume Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/resume.js"></script>
+</body>
+</html>

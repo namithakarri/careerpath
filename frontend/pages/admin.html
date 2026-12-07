@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin & Analytics Portal – CareerPath</title>
+  <meta name="description" content="Platform administrator dashboard with Chart.js analytics and job management CRUD.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <span>Career<span style="color:var(--primary);">Path</span> <small style="font-size:0.75rem; background:var(--accent); color:#fff; padding:2px 6px; border-radius:4px; margin-left:6px;">ADMIN</small></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/pages/admin.html" class="nav-link active">Admin Analytics</a></li>
+        <li><a href="/pages/jobs.html" class="nav-link">Public Jobs</a></li>
+        <li><a href="/pages/dashboard.html" class="nav-link">Student View</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <div id="nav-auth-container"></div>
+        <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container" id="admin-dashboard-container">
+      <div class="flex items-center justify-between flex-wrap gap-4" style="margin-bottom:24px;">
+        <div>
+          <span class="section-tag">Section 33 & 47 • Platform Administration</span>
+          <h1 class="section-title" style="margin-bottom:4px;">Platform Analytics & Content Portal</h1>
+          <p class="section-subtitle" style="margin:0;">
+            Real-time telemetry, user qualification distributions, application pipeline metrics, and job management.
+          </p>
+        </div>
+        <div>
+          <button id="open-add-job-modal-btn" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Post New Job Opening
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Stat Tiles (Section 47) -->
+      <div class="stats-grid" style="margin-bottom:28px;">
+        <div class="stat-card">
+          <div class="stat-icon primary"><i class="fa-solid fa-users"></i></div>
+          <div>
+            <div id="kpi-users" class="stat-value">--</div>
+            <div class="stat-label">Registered Students</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon success"><i class="fa-solid fa-briefcase"></i></div>
+          <div>
+            <div id="kpi-jobs" class="stat-value">--</div>
+            <div class="stat-label">Total Job Openings</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon warning"><i class="fa-solid fa-building"></i></div>
+          <div>
+            <div id="kpi-companies" class="stat-value">--</div>
+            <div class="stat-label">Hiring Companies</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon info"><i class="fa-solid fa-table-columns"></i></div>
+          <div>
+            <div id="kpi-applications" class="stat-value">--</div>
+            <div class="stat-label">Total Applications</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytics Charts Grid (Section 47: Chart.js) -->
+      <div class="grid grid-cols-2 gap-6" style="margin-bottom:32px;">
+        <div class="card">
+          <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:16px;">
+            <i class="fa-solid fa-chart-pie" style="color:var(--primary); margin-right:8px;"></i>
+            Students by Qualification Stream
+          </h3>
+          <div style="height:260px; position:relative;">
+            <canvas id="chart-qualifications"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:16px;">
+            <i class="fa-solid fa-chart-simple" style="color:var(--secondary); margin-right:8px;"></i>
+            Application Pipeline Stages
+          </h3>
+          <div style="height:260px; position:relative;">
+            <canvas id="chart-applications"></canvas>
+          </div>
+        </div>
+
+        <div class="card" style="grid-column: 1/-1;">
+          <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:16px;">
+            <i class="fa-solid fa-fire" style="color:var(--accent); margin-right:8px;"></i>
+            Most In-Demand Skills in Current Postings
+          </h3>
+          <div style="height:260px; position:relative;">
+            <canvas id="chart-skills"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Job Management Data Table (Section 33: CRUD) -->
+      <div class="card">
+        <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:16px;">
+          Active Job Postings Management
+        </h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.9rem;">
+            <thead>
+              <tr style="border-bottom:2px solid var(--border-color); color:var(--text-muted); font-size:0.8rem; text-transform:uppercase;">
+                <th style="padding:10px 12px;">Job Title</th>
+                <th style="padding:10px 12px;">Company</th>
+                <th style="padding:10px 12px;">Sector</th>
+                <th style="padding:10px 12px;">Location</th>
+                <th style="padding:10px 12px;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-jobs-table-body">
+              <!-- Rendered by js/admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Job Modal -->
+  <div id="admin-add-job-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width:600px;">
+      <button id="close-add-job-modal-btn" class="modal-close">&times;</button>
+      <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:16px;">Create New Job Opportunity</h3>
+
+      <form id="admin-add-job-form">
+        <div class="form-group">
+          <label class="form-label">Job Title</label>
+          <input type="text" id="job_title" class="form-input" placeholder="e.g. Associate Cloud Engineer" required>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="form-group">
+            <label class="form-label">Company ID (1-32)</label>
+            <input type="number" id="job_company_id" class="form-input" value="1" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sector</label>
+            <select id="job_sector" class="form-select">
+              <option value="Private">Private</option>
+              <option value="Startup">Startup</option>
+              <option value="Government / PSU">Government / PSU</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Salary Range</label>
+            <input type="text" id="job_salary" class="form-input" value="₹5.0 - ₹8.5 LPA" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Location</label>
+            <input type="text" id="job_location" class="form-input" value="Bengaluru, Karnataka" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Job Description</label>
+          <textarea id="job_desc" class="form-textarea" rows="3" placeholder="Overview of responsibilities..."></textarea>
+        </div>
+
+        <div class="flex justify-between" style="margin-top:20px;">
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('admin-add-job-modal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Job Opening</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container" style="text-align:center;">
+      <p style="color:var(--text-muted); font-size:0.85rem;">&copy; 2026 CareerPath Administration.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

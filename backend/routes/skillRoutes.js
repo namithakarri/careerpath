@@ -1,0 +1,8 @@
+const express = require('express');
+const router = express.Router();
+const skillController = require('../controllers/skillController');
+
+router.get('/', skillController.getSkills);
+router.post('/analyze', skillController.performSkillGapAnalysis);
+
+module.exports = router;

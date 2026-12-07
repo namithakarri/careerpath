@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account – CareerPath</title>
+  <meta name="description" content="Register for CareerPath to discover careers, analyze skill gaps, and track applications based on your qualification.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <style>
+    .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0d9488 100%); position: relative; overflow: hidden; }
+    .auth-page::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 30% 50%, rgba(37,99,235,0.15) 0%, transparent 50%), radial-gradient(circle at 70% 80%, rgba(13,148,136,0.1) 0%, transparent 50%); animation: auroraDrift 20s ease infinite; }
+    @keyframes auroraDrift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+    .auth-card { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-radius: 24px; padding: 44px 40px; max-width: 520px; width: 100%; box-shadow: 0 25px 50px rgba(0,0,0,0.25); position: relative; z-index: 1; }
+    [data-theme="dark"] .auth-card { background: rgba(31,41,55,0.95); }
+    .auth-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.5rem; margin-bottom: 8px; justify-content: center; color: var(--text-main); }
+    .auth-tagline { text-align: center; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 28px; }
+    .auth-form .form-group { margin-bottom: 16px; }
+    .auth-form .form-label { font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; display: block; }
+    .auth-form .form-input, .auth-form .form-select { padding: 11px 14px; font-size: 0.95rem; border-radius: 12px; }
+    .auth-form .input-icon-wrap { position: relative; }
+    .auth-form .input-icon-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.95rem; }
+    .auth-form .input-icon-wrap .form-input { padding-left: 42px; }
+    .auth-submit { width: 100%; padding: 14px; font-size: 1.05rem; border-radius: 14px; font-weight: 700; }
+    .auth-divider { text-align: center; margin: 20px 0; color: var(--text-muted); font-size: 0.85rem; position: relative; }
+    .auth-divider::before, .auth-divider::after { content: ''; position: absolute; top: 50%; width: 35%; height: 1px; background: var(--border-color); }
+    .auth-divider::before { left: 0; }
+    .auth-divider::after { right: 0; }
+    .auth-alt { text-align: center; font-size: 0.92rem; color: var(--text-muted); }
+    .auth-alt a { font-weight: 700; color: var(--primary); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .strength-bar { height: 4px; border-radius: 4px; background: var(--bg-alt); margin-top: 6px; overflow: hidden; }
+    .strength-fill { height: 100%; border-radius: 4px; transition: width 0.3s ease, background 0.3s ease; }
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        Career<span style="color:var(--primary);">Path</span>
+      </div>
+      <p class="auth-tagline">Create your free account to start your career journey</p>
+
+      <form class="auth-form" id="register-form" autocomplete="off">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="reg-name" class="form-input" placeholder="Your full name" required minlength="2">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="reg-email" class="form-input" placeholder="you@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="reg-password" class="form-input" placeholder="Min 6 characters" required minlength="6">
+          </div>
+          <div class="strength-bar"><div class="strength-fill" id="pw-strength"></div></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Qualification</label>
+            <select id="reg-qualification" class="form-select">
+              <option value="">Select qualification</option>
+              <option value="1">B.Tech / B.E.</option>
+              <option value="2">M.Tech / M.E.</option>
+              <option value="3">B.Sc Agriculture</option>
+              <option value="4">B.Pharm / M.Pharm</option>
+              <option value="5">B.Com / M.Com</option>
+              <option value="6">BBA / MBA</option>
+              <option value="7">MBBS / BDS</option>
+              <option value="8">B.Sc / M.Sc</option>
+              <option value="9">BA / MA</option>
+              <option value="10">Diploma</option>
+              <option value="11">BCA / MCA</option>
+              <option value="12">Nursing</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Experience</label>
+            <select id="reg-experience" class="form-select">
+              <option value="Fresher">Fresher</option>
+              <option value="0-1 years">0-1 Years</option>
+              <option value="1-3 years">1-3 Years</option>
+              <option value="3-5 years">3-5 Years</option>
+              <option value="5+ years">5+ Years</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone (Optional)</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-phone"></i>
+            <input type="tel" id="reg-phone" class="form-input" placeholder="+91 XXXXXXXXXX">
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.82rem; color:var(--text-muted); cursor:pointer;">
+            <input type="checkbox" required style="margin-top:3px; accent-color:var(--primary);">
+            I agree to the Terms of Service and Privacy Policy. I understand demo data is not verified real-world information.
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit" id="register-btn">
+          <i class="fa-solid fa-user-plus"></i> Create Account
+        </button>
+      </form>
+
+      <div class="auth-divider">or</div>
+      <p class="auth-alt">Already have an account? <a href="/pages/login.html">Sign in</a></p>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    // Password strength
+    document.getElementById('reg-password').addEventListener('input', function() {
+      const fill = document.getElementById('pw-strength');
+      const len = this.value.length;
+      let pct = 0, color = '#ef4444';
+      if (len >= 2) { pct = 25; color = '#ef4444'; }
+      if (len >= 4) { pct = 50; color = '#f59e0b'; }
+      if (len >= 6) { pct = 75; color = '#10b981'; }
+      if (len >= 8 && /[A-Z]/.test(this.value) && /\d/.test(this.value)) { pct = 100; color = '#0d9488'; }
+      fill.style.width = pct + '%';
+      fill.style.background = color;
+    });
+
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('register-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating account...';
+
+      try {
+        const res = await window.api.post('/auth/register', {
+          full_name: document.getElementById('reg-name').value.trim(),
+          email: document.getElementById('reg-email').value.trim(),
+          password: document.getElementById('reg-password').value,
+          current_qualification_id: document.getElementById('reg-qualification').value || null,
+          experience_level: document.getElementById('reg-experience').value,
+          phone: document.getElementById('reg-phone').value.trim()
+        });
+
+        if (res.success) {
+          window.api.setAuth(res.token, res.user);
+          window.showToast('Account created successfully! Welcome to CareerPath.', 'success');
+          setTimeout(() => { window.location.href = '/pages/dashboard.html'; }, 1000);
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Create Account';
+      }
+    });
+  </script>
+</body>
+</html>

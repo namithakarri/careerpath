@@ -1,0 +1,13 @@
+const express = require('express');
+const router = express.Router();
+const applicationController = require('../controllers/applicationController');
+const { authenticateToken } = require('../middleware/auth');
+
+router.use(authenticateToken);
+
+router.get('/', applicationController.getApplications);
+router.post('/', applicationController.createApplication);
+router.put('/:id', applicationController.updateApplication);
+router.delete('/:id', applicationController.deleteApplication);
+
+module.exports = router;

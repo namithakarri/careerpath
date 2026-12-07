@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Explorer – CareerPath</title>
+  <meta name="description" content="Explore 60+ career paths across Engineering, Healthcare, Agriculture, Commerce, Science and Arts. One qualification, multiple career directions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <span>Career<span style="color:var(--primary);">Path</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/pages/qualifications.html" class="nav-link">Qualifications</a></li>
+        <li><a href="/pages/careers.html" class="nav-link active">Careers</a></li>
+        <li><a href="/pages/companies.html" class="nav-link">Companies</a></li>
+        <li><a href="/pages/jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="/pages/skill-gap.html" class="nav-link">Skill Gap</a></li>
+        <li><a href="/pages/roadmap.html" class="nav-link">Roadmap</a></li>
+        <li><a href="/pages/resume.html" class="nav-link">Resume Studio</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <div id="nav-auth-container">
+          <a href="/pages/login.html" class="btn btn-outline btn-sm">Sign In</a>
+        </div>
+        <button class="mobile-toggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Page Header -->
+      <div class="section-header" style="margin-top:20px;">
+        <span class="section-tag">Career Discovery</span>
+        <h1 class="section-title">One Qualification → Multiple Career Directions</h1>
+        <p class="section-subtitle">Explore 60+ career paths across industries. Filter by category, search by skill, or browse all roles.</p>
+      </div>
+
+      <!-- Filters -->
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:32px; justify-content:center;">
+        <input type="text" id="career-search" class="form-input" placeholder="Search careers (e.g. Data Analyst, CAD Design)..." style="max-width:400px; border-radius:var(--radius-full); padding-left:20px;">
+        <select id="career-category-filter" class="form-select" style="max-width:220px; border-radius:var(--radius-full);">
+          <option value="">All Categories</option>
+          <option value="Engineering & Tech">Engineering & Tech</option>
+          <option value="Analytics & BI">Analytics & BI</option>
+          <option value="Core Engineering">Core Engineering</option>
+          <option value="Healthcare">Healthcare</option>
+          <option value="Agriculture">Agriculture</option>
+          <option value="Business & Finance">Business & Finance</option>
+          <option value="Government">Government</option>
+          <option value="Science & Research">Science & Research</option>
+          <option value="Arts & Media">Arts & Media</option>
+          <option value="Management">Management</option>
+        </select>
+      </div>
+
+      <!-- Career Grid -->
+      <div class="grid grid-cols-3 gap-6" id="careers-grid">
+        <div style="grid-column:1/-1; text-align:center; padding:60px 0;">
+          <div class="skeleton" style="width:200px; height:20px; margin:0 auto 12px;"></div>
+          <div class="skeleton" style="width:300px; height:16px; margin:0 auto;"></div>
+        </div>
+      </div>
+
+      <!-- Load More -->
+      <div style="text-align:center; margin-top:40px;" id="careers-load-more" hidden>
+        <button class="btn btn-outline-primary btn-lg" id="load-more-btn">
+          Load More Careers <i class="fa-solid fa-arrow-down"></i>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 CareerPath Platform. All rights reserved.</div>
+        <div class="flex gap-4">
+          <a href="/index.html" class="footer-link">Home</a>
+          <a href="/pages/jobs.html" class="footer-link">Jobs</a>
+          <a href="/pages/dashboard.html" class="footer-link">Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/careers.js"></script>
+</body>
+</html>

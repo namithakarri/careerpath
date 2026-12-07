@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Details – CareerPath</title>
+  <meta name="description" content="Explore career role details including responsibilities, skills, salary, companies, and preparation roadmap.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <style>
+    .career-hero { background: linear-gradient(135deg, #1e3a8a, #0f766e); color: #fff; padding: 48px 0; margin-top: -20px; }
+    .career-hero h1 { font-size: 2.4rem; font-weight: 900; margin-bottom: 8px; }
+    .career-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; border-bottom: 2px solid var(--border-color); padding-bottom: 0; }
+    .career-tab { padding: 10px 20px; font-size: 0.92rem; font-weight: 600; color: var(--text-muted); background: none; border: none; cursor: pointer; border-bottom: 3px solid transparent; transition: var(--transition); }
+    .career-tab.active, .career-tab:hover { color: var(--primary); border-bottom-color: var(--primary); }
+    .career-panel { display: none; animation: fadeIn 0.3s ease; }
+    .career-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; text-align: center; }
+    .stat-card .stat-val { font-size: 1.6rem; font-weight: 900; color: var(--primary); }
+    .stat-card .stat-label { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
+    .compat-box { background: linear-gradient(135deg, var(--primary-light), var(--success-light)); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; margin-top: 24px; }
+    .skill-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: var(--radius-full); font-size: 0.85rem; font-weight: 600; margin: 4px; }
+    .skill-chip.have { background: var(--success-light); color: #065f46; }
+    .skill-chip.need { background: var(--danger-light); color: #991b1b; }
+    .timeline-item { display: flex; gap: 16px; padding: 16px 0; border-left: 3px solid var(--primary); padding-left: 20px; margin-left: 12px; position: relative; }
+    .timeline-item::before { content: ''; position: absolute; left: -8px; top: 20px; width: 13px; height: 13px; background: var(--primary); border-radius: 50%; border: 3px solid var(--bg-main); }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <span>Career<span style="color:var(--primary);">Path</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/pages/qualifications.html" class="nav-link">Qualifications</a></li>
+        <li><a href="/pages/careers.html" class="nav-link active">Careers</a></li>
+        <li><a href="/pages/companies.html" class="nav-link">Companies</a></li>
+        <li><a href="/pages/jobs.html" class="nav-link">Jobs</a></li>
+        <li><a href="/pages/skill-gap.html" class="nav-link">Skill Gap</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <div id="nav-auth-container"><a href="/pages/login.html" class="btn btn-outline btn-sm">Sign In</a></div>
+        <button class="mobile-toggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content" style="padding-top: var(--header-height);">
+    <!-- Career Hero -->
+    <section class="career-hero" id="career-hero">
+      <div class="container">
+        <span class="demo-tag" style="margin-bottom:12px;">DEMO DATA</span>
+        <span id="career-category-badge" class="badge badge-primary" style="margin-bottom:12px;"></span>
+        <h1 id="career-title">Loading...</h1>
+        <p id="career-overview" style="font-size:1.1rem; opacity:0.9; max-width:700px; margin-bottom:20px;"></p>
+        <div class="flex gap-3 flex-wrap">
+          <a href="/pages/jobs.html" class="btn btn-primary" style="background:#fff; color:#1e3a8a;" id="career-find-jobs-btn">
+            <i class="fa-solid fa-briefcase"></i> Find Jobs
+          </a>
+          <a href="/pages/skill-gap.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.4); color:#fff;">
+            <i class="fa-solid fa-chart-bar"></i> Analyze Skill Gap
+          </a>
+          <a href="/pages/roadmap.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.4); color:#fff;">
+            <i class="fa-solid fa-route"></i> View Roadmap
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container" style="padding-top:32px;">
+      <!-- Stats -->
+      <div class="stat-grid" id="career-stats">
+        <div class="stat-card"><div class="stat-val" id="stat-salary">-</div><div class="stat-label">Avg Fresher Salary</div></div>
+        <div class="stat-card"><div class="stat-val" id="stat-demand">-</div><div class="stat-label">Demand Outlook</div></div>
+        <div class="stat-card"><div class="stat-val" id="stat-companies">-</div><div class="stat-label">Hiring Companies</div></div>
+        <div class="stat-card"><div class="stat-val" id="stat-openings">-</div><div class="stat-label">Open Positions</div></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="career-tabs">
+        <button class="career-tab active" data-tab="overview">Overview</button>
+        <button class="career-tab" data-tab="skills">Skills & Qualifications</button>
+        <button class="career-tab" data-tab="companies">Companies</button>
+        <button class="career-tab" data-tab="preparation">Preparation</button>
+        <button class="career-tab" data-tab="compatibility">Is This For You?</button>
+        <button class="career-tab" data-tab="related">Related Careers</button>
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="career-panel active" id="panel-overview">
+        <div class="grid grid-cols-2 gap-8">
+          <div>
+            <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:14px;">What Does This Person Do?</h3>
+            <p id="career-description" style="color:var(--text-muted); line-height:1.8; margin-bottom:20px;"></p>
+            <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:10px;">Daily Responsibilities</h3>
+            <ul id="career-responsibilities" style="color:var(--text-muted); line-height:2; padding-left:20px;"></ul>
+          </div>
+          <div>
+            <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:10px;">Salary Information</h3>
+            <div class="card" style="margin-bottom:20px;">
+              <div id="salary-detail" style="line-height:2; font-size:0.95rem;"></div>
+            </div>
+            <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:10px;">Industry & Sectors</h3>
+            <div id="career-industries" class="flex gap-2 flex-wrap"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="career-panel" id="panel-skills">
+        <div class="grid grid-cols-2 gap-8">
+          <div>
+            <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:14px;"><i class="fa-solid fa-code" style="color:var(--primary);"></i> Technical Skills Required</h3>
+            <div id="tech-skills-list" class="flex gap-2 flex-wrap" style="margin-bottom:24px;"></div>
+            <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:14px;"><i class="fa-solid fa-handshake" style="color:var(--secondary);"></i> Soft Skills</h3>
+            <div id="soft-skills-list" class="flex gap-2 flex-wrap"></div>
+          </div>
+          <div>
+            <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:14px;"><i class="fa-solid fa-graduation-cap" style="color:var(--accent);"></i> Accepted Qualifications</h3>
+            <div id="accepted-qualifications" style="line-height:2; color:var(--text-muted);"></div>
+            <h3 style="font-size:1.2rem; font-weight:800; margin:20px 0 14px;"><i class="fa-solid fa-certificate" style="color:var(--success);"></i> Recommended Certifications</h3>
+            <div id="career-certifications" style="line-height:2; color:var(--text-muted);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="career-panel" id="panel-companies">
+        <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:20px;">Top Companies Hiring for This Role</h3>
+        <div class="grid grid-cols-4 gap-4" id="career-companies-grid"></div>
+        <p style="margin-top:16px; font-size:0.82rem; color:var(--text-muted);"><i class="fa-solid fa-info-circle"></i> Company hiring data is illustrative. Verify from official career portals before applying.</p>
+      </div>
+
+      <div class="career-panel" id="panel-preparation">
+        <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:6px;">Learning Roadmap</h3>
+        <p style="color:var(--text-muted); margin-bottom:24px;">Structured step-by-step preparation path for this career role.</p>
+        <div id="career-roadmap-timeline"></div>
+        <div style="margin-top:32px;">
+          <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:14px;">Suggested Portfolio Projects</h3>
+          <div id="career-projects" class="grid grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+
+      <div class="career-panel" id="panel-compatibility">
+        <div class="compat-box">
+          <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:8px;"><i class="fa-solid fa-scale-balanced" style="color:var(--primary);"></i> Is This Career Suitable For You?</h3>
+          <p style="color:var(--text-muted); margin-bottom:20px;">Based on your profile, here's a transparent compatibility explanation. This is not a guarantee of employment.</p>
+          <div id="compatibility-result">
+            <p style="color:var(--text-muted);">Log in and complete your profile to see a personalized compatibility analysis.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="career-panel" id="panel-related">
+        <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:20px;">Related & Alternative Career Paths</h3>
+        <p style="color:var(--text-muted); margin-bottom:20px;">One qualification can lead to multiple career directions. Explore alternatives.</p>
+        <div class="grid grid-cols-3 gap-4" id="related-careers-grid"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 CareerPath Platform. All rights reserved.</div>
+        <div class="flex gap-4">
+          <a href="/index.html" class="footer-link">Home</a>
+          <a href="/pages/careers.html" class="footer-link">Careers</a>
+          <a href="/pages/jobs.html" class="footer-link">Jobs</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    // Tab switching
+    document.querySelectorAll('.career-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.career-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.career-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Load career detail
+    document.addEventListener('DOMContentLoaded', async () => {
+      const id = new URLSearchParams(window.location.search).get('id') || 1;
+      try {
+        const res = await window.api.get(`/careers/${id}`);
+        if (res.success && res.data) {
+          const c = res.data;
+          document.title = `${c.title} – CareerPath`;
+          document.getElementById('career-title').textContent = c.title;
+          document.getElementById('career-category-badge').textContent = c.category || 'Engineering & Tech';
+          document.getElementById('career-overview').textContent = c.overview || c.description || '';
+          document.getElementById('career-description').textContent = c.description || '';
+
+          // Stats
+          document.getElementById('stat-salary').textContent = c.salary_fresher || '₹4-8 LPA';
+          document.getElementById('stat-demand').textContent = c.demand_outlook || 'High';
+          document.getElementById('stat-companies').textContent = c.hiring_companies_count || '30+';
+          document.getElementById('stat-openings').textContent = c.open_positions_count || '500+';
+
+          // Responsibilities
+          const respList = document.getElementById('career-responsibilities');
+          (c.responsibilities || ['Design and implement solutions','Collaborate with teams','Write and review code','Debug and optimize systems','Participate in agile ceremonies']).forEach(r => {
+            const li = document.createElement('li');
+            li.textContent = r;
+            respList.appendChild(li);
+          });
+
+          // Salary detail
+          document.getElementById('salary-detail').innerHTML = `
+            <div><strong>Fresher:</strong> ${c.salary_fresher || '₹4-8 LPA'}</div>
+            <div><strong>Mid-Level (3-5 yrs):</strong> ${c.salary_mid || '₹8-18 LPA'}</div>
+            <div><strong>Senior (5+ yrs):</strong> ${c.salary_senior || '₹15-35 LPA'}</div>
+            <div style="margin-top:8px; font-size:0.82rem; color:var(--text-muted);">Salary ranges are approximate and vary by company, location, and skills.</div>
+          `;
+
+          // Industries
+          const indDiv = document.getElementById('career-industries');
+          (c.industries || ['IT','Consulting','FinTech','E-Commerce']).forEach(ind => {
+            indDiv.innerHTML += `<span class="badge badge-primary">${ind}</span>`;
+          });
+
+          // Skills
+          const techDiv = document.getElementById('tech-skills-list');
+          (c.technical_skills || c.skills || ['Java','SQL','Git','DSA','OOP']).forEach(s => {
+            const name = typeof s === 'string' ? s : s.name;
+            techDiv.innerHTML += `<span class="skill-chip have"><i class="fa-solid fa-check"></i> ${name}</span>`;
+          });
+
+          const softDiv = document.getElementById('soft-skills-list');
+          (c.soft_skills || ['Communication','Teamwork','Problem Solving','Time Management']).forEach(s => {
+            softDiv.innerHTML += `<span class="badge badge-neutral">${s}</span>`;
+          });
+
+          // Qualifications accepted
+          document.getElementById('accepted-qualifications').innerHTML = (c.accepted_qualifications || ['B.Tech CSE','B.Tech IT','BCA','MCA','B.Sc Computer Science']).map(q => `<div>• ${q}</div>`).join('');
+
+          // Certifications
+          document.getElementById('career-certifications').innerHTML = (c.certifications || ['AWS Cloud Practitioner','Oracle Java SE','HackerRank Problem Solving']).map(cert => `<div>• ${cert}</div>`).join('');
+
+          // Companies
+          const compGrid = document.getElementById('career-companies-grid');
+          (c.companies || [{name:'TCS'},{name:'Infosys'},{name:'Wipro'},{name:'HCL'},{name:'Accenture'},{name:'Cognizant'},{name:'Deloitte'},{name:'Capgemini'}]).forEach(comp => {
+            const name = typeof comp === 'string' ? comp : comp.name;
+            compGrid.innerHTML += `
+              <div class="card" style="text-align:center; padding:16px;">
+                <div style="width:48px; height:48px; border-radius:50%; background:var(--primary-light); color:var(--primary); display:flex; align-items:center; justify-content:center; margin:0 auto 10px; font-weight:800; font-size:1.1rem;">${name.charAt(0)}</div>
+                <strong style="font-size:0.95rem;">${name}</strong>
+                <span class="demo-tag" style="margin-top:6px;">DEMO</span>
+              </div>`;
+          });
+
+          // Roadmap timeline
+          const timeline = document.getElementById('career-roadmap-timeline');
+          (c.roadmap || ['Programming Fundamentals','Data Structures & Algorithms','Database & SQL','Version Control (Git)','Web Frameworks','Projects & Portfolio','Resume Building','Mock Interviews','Job Applications']).forEach((step, i) => {
+            const stepName = typeof step === 'string' ? step : step.title;
+            timeline.innerHTML += `
+              <div class="timeline-item">
+                <div>
+                  <div style="font-weight:700; font-size:1rem; margin-bottom:4px;">Step ${i+1}: ${stepName}</div>
+                  <div style="font-size:0.85rem; color:var(--text-muted);">Estimated: ${(i+1)*2} weeks</div>
+                </div>
+              </div>`;
+          });
+
+          // Projects
+          const projGrid = document.getElementById('career-projects');
+          (c.projects || ['Full-Stack Web App','REST API with Authentication','E-Commerce Platform']).forEach(p => {
+            const name = typeof p === 'string' ? p : p.title;
+            projGrid.innerHTML += `
+              <div class="card" style="padding:16px;">
+                <i class="fa-solid fa-diagram-project" style="color:var(--primary); font-size:1.3rem; margin-bottom:8px;"></i>
+                <strong style="font-size:0.95rem;">${name}</strong>
+              </div>`;
+          });
+
+          // Related careers
+          const relGrid = document.getElementById('related-careers-grid');
+          (c.related_careers || [{id:2,title:'Data Analyst'},{id:3,title:'QA Engineer'},{id:4,title:'DevOps Engineer'},{id:5,title:'Web Developer'},{id:6,title:'System Administrator'}]).forEach(rel => {
+            relGrid.innerHTML += `
+              <a href="/pages/career-details.html?id=${rel.id}" class="card" style="padding:16px; text-decoration:none;">
+                <strong style="font-size:1rem; color:var(--text-main);">${rel.title}</strong>
+                <span style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Explore this path →</span>
+              </a>`;
+          });
+
+          // Compatibility
+          const user = window.api.getUser();
+          if (user) {
+            document.getElementById('compatibility-result').innerHTML = `
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <div style="font-weight:700; margin-bottom:8px;">Your Profile</div>
+                  <div style="font-size:0.9rem; color:var(--text-muted); line-height:2;">
+                    <div>Qualification: ${user.current_qualification_id ? 'Matched ✓' : 'Not set'}</div>
+                    <div>Experience: ${user.experience_level || 'Fresher'}</div>
+                    <div>Location: ${user.location || 'Not set'}</div>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-weight:700; margin-bottom:8px;">Transparency Note</div>
+                  <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6;">
+                    Compatibility is based on qualification and skill alignment. It does <strong>not</strong> guarantee selection. Your preparation, interview performance, and market conditions ultimately determine outcomes.
+                  </p>
+                </div>
+              </div>`;
+          }
+        }
+      } catch (e) {
+        console.error('Failed to load career:', e);
+        document.getElementById('career-title').textContent = 'Career not found';
+      }
+    });
+  </script>
+</body>
+</html>

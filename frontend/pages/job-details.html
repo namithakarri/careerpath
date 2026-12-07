@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Details – CareerPath</title>
+  <meta name="description" content="View complete job details including eligibility, skills, preparation guide, and application link.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <style>
+    .job-detail-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+    .job-sidebar-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; position: sticky; top: calc(var(--header-height) + 20px); }
+    .prep-round { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; }
+    .prep-round h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .topic-pill { display: inline-block; background: var(--bg-alt); color: var(--text-muted); padding: 4px 12px; border-radius: var(--radius-full); font-size: 0.82rem; font-weight: 600; margin: 3px; }
+    @media (max-width: 768px) { .job-detail-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <span>Career<span style="color:var(--primary);">Path</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/pages/careers.html" class="nav-link">Careers</a></li>
+        <li><a href="/pages/companies.html" class="nav-link">Companies</a></li>
+        <li><a href="/pages/jobs.html" class="nav-link active">Jobs</a></li>
+        <li><a href="/pages/skill-gap.html" class="nav-link">Skill Gap</a></li>
+        <li><a href="/pages/resume.html" class="nav-link">Resume</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+        <div id="nav-auth-container"><a href="/pages/login.html" class="btn btn-outline btn-sm">Sign In</a></div>
+        <button class="mobile-toggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <div style="margin-bottom:20px; font-size:0.88rem; color:var(--text-muted);">
+        <a href="/pages/jobs.html" style="color:var(--primary);">← Back to Jobs</a>
+      </div>
+
+      <div class="job-detail-grid">
+        <!-- Main Content -->
+        <div>
+          <span class="demo-tag" style="margin-bottom:12px;">DEMO DATA</span>
+          <h1 id="job-title" style="font-size:2rem; font-weight:900; margin-bottom:8px;">Loading...</h1>
+          <div id="job-company" style="font-size:1.1rem; font-weight:600; color:var(--primary); margin-bottom:16px;"></div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px;" id="job-meta-badges"></div>
+
+          <!-- Description -->
+          <div class="card" style="margin-bottom:20px;">
+            <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:10px;"><i class="fa-solid fa-file-lines" style="color:var(--primary);"></i> Job Description</h3>
+            <p id="job-description" style="color:var(--text-muted); line-height:1.8;"></p>
+          </div>
+
+          <!-- Responsibilities -->
+          <div class="card" style="margin-bottom:20px;">
+            <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:10px;"><i class="fa-solid fa-clipboard-list" style="color:var(--secondary);"></i> Key Responsibilities</h3>
+            <ul id="job-responsibilities" style="color:var(--text-muted); line-height:2; padding-left:20px;"></ul>
+          </div>
+
+          <!-- Skills -->
+          <div class="card" style="margin-bottom:20px;">
+            <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:10px;"><i class="fa-solid fa-code" style="color:var(--accent);"></i> Required Skills</h3>
+            <div id="job-skills" class="flex gap-2 flex-wrap"></div>
+          </div>
+
+          <!-- Selection Process -->
+          <div class="card" style="margin-bottom:20px;">
+            <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:10px;"><i class="fa-solid fa-sitemap" style="color:var(--success);"></i> Selection Process</h3>
+            <div id="job-selection" style="color:var(--text-muted); line-height:2;"></div>
+          </div>
+
+          <!-- How to Crack This Job (Section 13) -->
+          <div style="margin-top:32px;">
+            <h2 style="font-size:1.5rem; font-weight:900; margin-bottom:6px;"><i class="fa-solid fa-target" style="color:var(--primary);"></i> How to Crack This Job</h2>
+            <p style="color:var(--text-muted); margin-bottom:20px;">Structured 4-round preparation framework with topic-level guidance.</p>
+            <div id="prep-rounds"></div>
+
+            <h3 style="font-size:1.15rem; font-weight:700; margin:24px 0 12px;">Preparation Checklist</h3>
+            <div id="prep-checklist" style="line-height:2.2;"></div>
+            <div style="margin-top:16px;">
+              <span style="font-size:0.88rem; color:var(--text-muted);">Overall Preparation Progress: </span>
+              <strong id="prep-progress" style="color:var(--primary);">0%</strong>
+              <div class="progress-bar-container" style="margin-top:6px;">
+                <div class="progress-bar-fill" id="prep-progress-bar" style="width:0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div>
+          <div class="job-sidebar-card">
+            <div id="job-match-display" style="text-align:center; margin-bottom:20px;"></div>
+
+            <div style="margin-bottom:16px;">
+              <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">Salary Range</div>
+              <div id="job-salary" style="font-weight:700; font-size:1.1rem; color:var(--success);"></div>
+            </div>
+
+            <div style="margin-bottom:16px;">
+              <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">Experience</div>
+              <div id="job-experience" style="font-weight:600;"></div>
+            </div>
+
+            <div style="margin-bottom:16px;">
+              <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">Qualification</div>
+              <div id="job-qualification" style="font-weight:600;"></div>
+            </div>
+
+            <div style="margin-bottom:16px;">
+              <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">Deadline</div>
+              <div id="job-deadline" style="font-weight:600;"></div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:24px;">
+              <button class="btn btn-primary" id="apply-btn"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
+              <button class="btn btn-outline-primary" id="save-btn"><i class="fa-regular fa-bookmark"></i> Save Job</button>
+              <button class="btn btn-outline" id="track-btn"><i class="fa-solid fa-chart-line"></i> Track Application</button>
+              <a href="/pages/skill-gap.html" class="btn btn-secondary"><i class="fa-solid fa-chart-bar"></i> Analyze Skill Gap</a>
+            </div>
+
+            <div style="margin-top:20px; padding:12px; background:var(--bg-alt); border-radius:var(--radius-md); font-size:0.78rem; color:var(--text-muted);">
+              <i class="fa-solid fa-info-circle"></i> DEMO DATA – Verify details from the official portal before applying.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 CareerPath Platform.</div>
+        <div class="flex gap-4">
+          <a href="/index.html" class="footer-link">Home</a>
+          <a href="/pages/jobs.html" class="footer-link">Jobs</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const id = new URLSearchParams(window.location.search).get('id') || 1;
+
+      try {
+        // Load job details
+        const res = await window.api.get(`/jobs/${id}`);
+        if (!res.success) throw new Error('Job not found');
+        const j = res.data;
+
+        document.title = `${j.title} – CareerPath`;
+        document.getElementById('job-title').textContent = j.title;
+        document.getElementById('job-company').textContent = j.company ? j.company.name : 'Company';
+        document.getElementById('job-description').textContent = j.description || '';
+        document.getElementById('job-salary').textContent = j.salary_range || '₹4-8 LPA';
+        document.getElementById('job-experience').textContent = j.experience_required || 'Fresher';
+        document.getElementById('job-qualification').textContent = j.qualification_required || 'B.Tech / B.E.';
+        document.getElementById('job-deadline').textContent = j.deadline || 'Open';
+
+        // Meta badges
+        const metaDiv = document.getElementById('job-meta-badges');
+        metaDiv.innerHTML = `
+          <span class="badge badge-primary"><i class="fa-solid fa-location-dot"></i> ${j.location || 'Multiple'}</span>
+          <span class="badge badge-neutral"><i class="fa-solid fa-briefcase"></i> ${j.job_type || 'Full-Time'}</span>
+          <span class="badge badge-neutral"><i class="fa-solid fa-building"></i> ${j.workplace_type || 'Hybrid'}</span>
+          <span class="badge badge-neutral"><i class="fa-solid fa-industry"></i> ${j.sector || 'Private'}</span>
+          ${j.is_fresher_friendly ? '<span class="badge badge-success"><i class="fa-solid fa-seedling"></i> Fresher Friendly</span>' : ''}
+        `;
+
+        // Skills
+        const skillsDiv = document.getElementById('job-skills');
+        (j.skills || []).forEach(s => {
+          skillsDiv.innerHTML += `<span class="badge badge-primary">${s.name}</span>`;
+        });
+
+        // Responsibilities
+        const respList = document.getElementById('job-responsibilities');
+        (j.responsibilities || j.description || '').split('. ').filter(Boolean).slice(0, 6).forEach(r => {
+          const li = document.createElement('li');
+          li.textContent = r.trim();
+          respList.appendChild(li);
+        });
+
+        // Selection process
+        document.getElementById('job-selection').innerHTML = (j.selection_process || ['Online Aptitude Test','Technical Coding Round','Technical Interview','HR Interview']).map((s, i) => `<div>${i+1}. ${s}</div>`).join('');
+
+        // Match
+        if (j.match) {
+          document.getElementById('job-match-display').innerHTML = `
+            <div style="width:80px; height:80px; border-radius:50%; border:4px solid var(--success); display:flex; align-items:center; justify-content:center; margin:0 auto 10px; font-size:1.5rem; font-weight:900; color:var(--success);">${j.match.overall || 72}%</div>
+            <div style="font-weight:700;">Match Score</div>
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Based on your profile alignment</div>
+          `;
+        }
+
+        // Save button
+        document.getElementById('save-btn').addEventListener('click', async () => {
+          if (!window.api.isLoggedIn()) { window.location.href = '/pages/login.html'; return; }
+          try {
+            await window.api.post(`/jobs/${id}/save`);
+            window.showToast('Job saved to bookmarks!', 'success');
+          } catch (e) { /* toast shown by api */ }
+        });
+
+        // Apply button
+        document.getElementById('apply-btn').addEventListener('click', () => {
+          if (j.application_url) {
+            window.open(j.application_url, '_blank');
+          } else {
+            window.showToast('Official application link will be available for verified jobs.', 'info');
+          }
+        });
+
+        // Track button
+        document.getElementById('track-btn').addEventListener('click', () => {
+          if (!window.api.isLoggedIn()) { window.location.href = '/pages/login.html'; return; }
+          window.location.href = `/pages/applications.html?add=${id}`;
+        });
+
+        // Load preparation data (Section 13)
+        try {
+          const prepRes = await window.api.get(`/jobs/${id}/preparation`);
+          if (prepRes.success && prepRes.data) {
+            const p = prepRes.data;
+            const roundColors = ['var(--primary)','var(--secondary)','var(--accent)','var(--success)'];
+            const roundsDiv = document.getElementById('prep-rounds');
+
+            (p.rounds || []).forEach((round, i) => {
+              roundsDiv.innerHTML += `
+                <div class="prep-round" style="border-top:4px solid ${roundColors[i % 4]};">
+                  <div style="font-size:1.3rem; font-weight:900; color:${roundColors[i % 4]}; margin-bottom:6px;">Round ${i+1}</div>
+                  <h4>${round.round_title || round.title || 'Assessment'}</h4>
+                  <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;">${round.description || ''}</p>
+                  <div>${(round.topics || '').split(',').filter(Boolean).map(t => `<span class="topic-pill">${t.trim()}</span>`).join('')}</div>
+                  <div style="margin-top:10px; font-size:0.82rem; color:var(--text-muted);"><i class="fa-solid fa-clock"></i> ${round.prep_time_days || 14} days preparation</div>
+                </div>`;
+            });
+
+            // Checklist
+            const checkDiv = document.getElementById('prep-checklist');
+            (p.checklist || []).forEach(item => {
+              checkDiv.innerHTML += `
+                <label style="display:flex; align-items:center; gap:10px; cursor:pointer; color:var(--text-muted);">
+                  <input type="checkbox" ${item.completed ? 'checked' : ''} style="accent-color:var(--primary); width:18px; height:18px;">
+                  <span>${item.task}</span>
+                </label>`;
+            });
+
+            document.getElementById('prep-progress').textContent = (p.prep_progress_percentage || 0) + '%';
+            document.getElementById('prep-progress-bar').style.width = (p.prep_progress_percentage || 0) + '%';
+          }
+        } catch (e) { console.log('Prep not loaded:', e); }
+
+      } catch (e) {
+        console.error('Error loading job:', e);
+        document.getElementById('job-title').textContent = 'Job not found';
+      }
+    });
+  </script>
+</body>
+</html>

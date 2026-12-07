@@ -1,0 +1,278 @@
+/* ========================================================
+   CAREERPATH - DASHBOARD & RESUME BUILDER STYLESHEET
+   Student Dashboard, Admin Analytics, ATS Resume Templates
+======================================================== */
+
+/* Dashboard Layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.dashboard-sidebar {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  position: sticky;
+  top: calc(var(--header-height) + 20px);
+}
+
+.user-profile-widget {
+  text-align: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+.user-avatar-large {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0 auto 12px;
+}
+
+.sidebar-nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.sidebar-nav-link:hover, .sidebar-nav-link.active {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+/* Dashboard Content */
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.welcome-banner {
+  background: linear-gradient(135deg, #1e3a8a, #0f766e);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.stat-icon.primary { background-color: var(--primary-light); color: var(--primary); }
+.stat-icon.success { background-color: var(--success-light); color: var(--success); }
+.stat-icon.warning { background-color: var(--accent-light); color: var(--warning); }
+.stat-icon.info { background-color: #e0f2fe; color: var(--info); }
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* 30 / 60 / 90 Day Timeline Tracker (Section 17) */
+.timeline-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.timeline-step {
+  display: flex;
+  gap: 16px;
+  position: relative;
+}
+
+.timeline-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 36px;
+  bottom: -16px;
+  width: 2px;
+  background-color: var(--border-color);
+}
+
+.step-marker {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-card);
+  border: 2px solid var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.step-marker.completed {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.step-content {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  flex: 1;
+}
+
+/* ATS Resume Builder & Live Preview (Section 18) */
+.resume-builder-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.resume-preview-sheet {
+  background-color: #ffffff;
+  color: #1a202c;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xl);
+  padding: 40px;
+  min-height: 840px;
+  font-family: 'Times New Roman', Times, serif;
+  line-height: 1.4;
+  border-radius: 4px;
+}
+
+.resume-preview-sheet.modern {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.resume-header {
+  text-align: center;
+  border-bottom: 2px solid #2d3748;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.resume-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #1a202c;
+}
+
+.resume-contact {
+  font-size: 0.85rem;
+  color: #4a5568;
+  margin-top: 4px;
+}
+
+.resume-section {
+  margin-bottom: 16px;
+}
+
+.resume-section-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #cbd5e0;
+  padding-bottom: 2px;
+  margin-bottom: 8px;
+  color: #2b6cb0;
+}
+
+.resume-item-title {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.resume-item-desc {
+  font-size: 0.82rem;
+  color: #2d3748;
+  margin-top: 2px;
+}
+
+/* Print Styles for Direct ATS PDF Download */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .navbar, .footer, .dashboard-sidebar, .btn, .no-print {
+    display: none !important;
+  }
+  .resume-preview-sheet, .resume-preview-sheet * {
+    visibility: visible;
+  }
+  .resume-preview-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    box-shadow: none;
+    border: none;
+  }
+}
